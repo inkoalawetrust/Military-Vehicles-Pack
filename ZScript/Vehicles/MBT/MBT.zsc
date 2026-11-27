@@ -238,6 +238,7 @@ Class MVP_MBT : MVP_BaseVehicle
 		"%o became roadkill",
 		"%o is practicing their skidmark impression"
 		};
+		
 		If (Inflictor == Self && (MOD == 'Crush' || MOD == 'TankCrush'))
 		{
 			//Print a "special" obituary if the player was intentionally crushed by the tank.
@@ -1608,6 +1609,8 @@ Class MVP_MBTTurret : MVP_BaseTurret
 			FX.bAlwaysPuff = False; //Spawn our own, smaller shockwave ring. Or maybe none at all.
 			FX.Scale *= 0.75;
 			FX.Target = Self; //So enemies caught in the firing blast know who to blame.
+			If (Type != TYPE_APFSDS) FX.Speed = RandomPick (40,48,56);
+			Else FX.Speed = 64; //The fire plume is fastest when firing APFSDS.
 			
 			//Dust control.
 			FX.RadiusDamageFactor = 0.5; //How much dust is not spawned, based on height off the ground.
@@ -1945,7 +1948,6 @@ Class MVP_MBTTurret : MVP_BaseTurret
 	
 	Mixin MVP_MBTTurret_SmokeHandling;
 	
-	//FIXME: For some reason when marines are spawned by the turret, they always face at 0, ignoring the SpawnMarine angle change, or any angle change.
 	Void SpawnFleeingCrew (Vector3 PosOfs = (0,0,0), Double XVel = 0, Double YVel = 0, Double ZVel = 0)
 	{
 		If ((Pos.Z+Height - CeilingZ) >= -56) //Too little vertical space for crew to jump out.

@@ -73,6 +73,12 @@ Class MVP_APC : MVP_BaseVehicle
 		If (Inflictor && Inflictor != Self) //If another actor killed the player on your behalf.
 			Return Inflictor.Obituary;
 		
+		If (Inflictor == Self && MOD == 'Fire') //Natural selection
+			Return "%o got burnt out by an APC wreckage";
+		
+		If (Inflictor == Self && (MOD == 'Explosion' || MOD == 'Explosive'))
+			Return "%o got blown up by an exploding vehicle";
+		
 		Return Super.GetObituary (Victim, Inflictor, MOD, PlayerAttack);
 	}
 	
@@ -338,7 +344,7 @@ Class MVP_APC : MVP_BaseVehicle
 		Death:
 			APC4 A 2 Bright
 			{
-				A_Explode (384,256,XF_HURTSOURCE|XF_EXPLICITDAMAGETYPE,True,damagetype:'Explosion');
+				A_Explode (384,256,XF_HURTSOURCE|XF_EXPLICITDAMAGETYPE|XF_NOTMISSILE,True,damagetype:'Explosion');
 				If (User_MarineAmount > 1) User_MarineAmount -= Random (0,User_MarineAmount-1); //Have a random amount of marines survive the explosion.
 				If (Random (0,255) < 16) User_MarineAmount = -1; //Small chance for nobody to have survived.
 				A_StartSound (DeathSound,CHAN_BODY,attenuation:0.5);
@@ -438,12 +444,12 @@ Class MVP_APC : MVP_BaseVehicle
 				A_SpawnItemEx ("MVP_DestroyedAPCFrontDoor",64,-48,24,FRandom (4,-4),FRandom (-24,-32),FRandom (4,-4));
 				[B,Hatch] = A_SpawnItemEx ("MVP_APCHatch",96,8,48,FRandom (4,8),FRandom (6,-6),FRandom (24,32));
 				Hatch.Scale.X *= 2; Hatch.Scale.Y *= 2; //Big boy hatch, since the sprites are actually for the autocannons' hatch.
-				//BUG: Right row wheels, I don't know why the fuck the wheels fly in opposite directions, I've tried fixing it but it just won't go away for some fucking reason.
-				A_SpawnItemEx ("MVP_APCWheel",-32,-48,4,FRandom (6,-6),FRandom (24,32),FRandom (6,12));
-				A_SpawnItemEx ("MVP_APCWheel",96,-48,4,FRandom (6,-6),FRandom (24,32),FRandom (6,12));
+				//Right row wheels
+				A_SpawnItemEx ("MVP_APCWheel",-32,-48,4,FRandom (6,-6),FRandom (-16,-24),FRandom (6,12));
+				A_SpawnItemEx ("MVP_APCWheel",96,-48,4,FRandom (6,-6),FRandom (-16,-24),FRandom (6,12));
 				//Left row wheels
-				A_SpawnItemEx ("MVP_APCWheel",96,48,4,FRandom (6,-6),FRandom (24,32),FRandom (6,12));
-				A_SpawnItemEx ("MVP_APCWheel",-32,48,4,FRandom (6,-6),FRandom (24,32),FRandom (6,12));
+				A_SpawnItemEx ("MVP_APCWheel",96,48,4,FRandom (6,-6),FRandom (16,24),FRandom (6,12));
+				A_SpawnItemEx ("MVP_APCWheel",-32,48,4,FRandom (6,-6),FRandom (16,24),FRandom (6,12));
 				
 				Actor Boom = Spawn ("MVP_BigExplosion",Pos);
 				Boom.MaxTargetRange = 384;

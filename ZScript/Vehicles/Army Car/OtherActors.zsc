@@ -263,6 +263,14 @@ Class MVP_ArmyCarProp : MVP_BaseProp
 		If (User_SupplyAmount <= 0) User_SupplyAmount = 5;
 	}
 	
+	Override String GetObituary (Actor Victim, Actor Inflictor, Name MOD, Bool PlayerAttack)
+	{
+		If (Inflictor == Self && (MOD == 'Explosion' || MOD == 'Explosive'))
+			Return "%o got blown up by an exploding vehicle";
+		
+		Return Super.GetObituary (Victim, Inflictor, MOD, PlayerAttack);
+	}
+	
 	Override Void SpawnVehicleTurret ()
 	{
 		If (User_PainRay)
@@ -377,7 +385,7 @@ Class MVP_ArmyCarProp : MVP_BaseProp
 					Light.Args[3] = 192; //Intensity
 					Light.Args[0] = 226; Light.Args[1] = 195; Light.Args[2] = 142; //RGB
 				}
-				A_Explode (128,80,XF_HURTSOURCE|XF_EXPLICITDAMAGETYPE,True,damagetype:'Explosion');
+				A_Explode (128,80,XF_HURTSOURCE|XF_EXPLICITDAMAGETYPE|XF_NOTMISSILE,True,damagetype:'Explosion');
 				A_StartSound ("SFX/Explosion",CHAN_BODY,attenuation:0.6);
 				A_StopSound (CHAN_IDLING);
 				

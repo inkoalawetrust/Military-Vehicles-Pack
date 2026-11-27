@@ -45,6 +45,14 @@ Class MVP_ArmyTruckProp : MVP_BaseProp
 		Headlights.Push(SpawnVehicleHeadlight(Self,(128,-28,8),VHSF_BACKLIGHT,(255,0,0),32,(40,80)));
 	}
 	
+	Override String GetObituary (Actor Victim, Actor Inflictor, Name MOD, Bool PlayerAttack)
+	{
+		If (Inflictor == Self && (MOD == 'Explosion' || MOD == 'Explosive'))
+			Return "%o got blown up by an exploding vehicle";
+		
+		Return Super.GetObituary (Victim, Inflictor, MOD, PlayerAttack);
+	}
+	
 	Mixin MVP_ArmyTruck_Smoke;
 	
 	Bool User_OpenBackDoor;
@@ -69,7 +77,7 @@ Class MVP_ArmyTruckProp : MVP_BaseProp
 		Death:
 			TRK1 H 7 Bright
 			{
-				A_Explode (384,256,XF_HURTSOURCE|XF_EXPLICITDAMAGETYPE,True,damagetype:'Explosion');
+				A_Explode (384,256,XF_HURTSOURCE|XF_EXPLICITDAMAGETYPE|XF_NOTMISSILE,True,damagetype:'Explosion');
 				A_StartSound ("SFX/Explosion",CHAN_BODY,attenuation:0.5);
 				A_StopSound (CHAN_IDLING);
 				A_StopSound (CHAN_MOVING);

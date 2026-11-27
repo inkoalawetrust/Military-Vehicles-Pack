@@ -84,6 +84,14 @@ Class MVP_APCProp : MVP_BaseProp
 		}
 	}
 	
+	Override String GetObituary (Actor Victim, Actor Inflictor, Name MOD, Bool PlayerAttack)
+	{
+		If (Inflictor == Self && (MOD == 'Explosion' || MOD == 'Explosive'))
+			Return "%o got blown up by an exploding vehicle";
+		
+		Return Super.GetObituary (Victim, Inflictor, MOD, PlayerAttack);
+	}
+	
 	Override Void SpawnHeadlights ()
 	{
 		Headlights.Push (SpawnVehicleHeadlight (Self,(112,20,16),intensity:384));
@@ -117,7 +125,7 @@ Class MVP_APCProp : MVP_BaseProp
 		Death:
 			APC4 A 2 Bright
 			{
-				A_Explode (384,256,XF_HURTSOURCE|XF_EXPLICITDAMAGETYPE,True,damagetype:'Explosion');
+				A_Explode (384,256,XF_HURTSOURCE|XF_EXPLICITDAMAGETYPE|XF_NOTMISSILE,True,damagetype:'Explosion');
 				A_StartSound ("SFX/Explosion",CHAN_BODY,attenuation:0.5);
 				A_StopSound (CHAN_IDLING);
 				A_StopSound (CHAN_MOVING);
@@ -172,12 +180,12 @@ Class MVP_APCProp : MVP_BaseProp
 				A_SpawnItemEx ("MVP_DestroyedAPCFrontDoor",64,-48,24,FRandom (4,-4),FRandom (-24,-32),FRandom (4,-4));
 				[B,Hatch] = A_SpawnItemEx ("MVP_APCHatch",96,8,48,FRandom (4,8),FRandom (6,-6),FRandom (24,32));
 				Hatch.Scale.X *= 2; Hatch.Scale.Y *= 2; //Big boy hatch, since the sprites are actually for the autocannons' hatch.
-				//Right row wheels, I don't know why the fuck the wheels fly in opposite directions, I've tried fixing it but it just won't go away for some fucking reason.
-				A_SpawnItemEx ("MVP_APCWheel",-32,-48,4,FRandom (6,-6),FRandom (24,32),FRandom (6,12));
-				A_SpawnItemEx ("MVP_APCWheel",96,-48,4,FRandom (6,-6),FRandom (24,32),FRandom (6,12));
+				//Right row wheels
+				A_SpawnItemEx ("MVP_APCWheel",-32,-48,4,FRandom (6,-6),FRandom (-16,-24),FRandom (6,12));
+				A_SpawnItemEx ("MVP_APCWheel",96,-48,4,FRandom (6,-6),FRandom (-16,-24),FRandom (6,12));
 				//Left row wheels
-				A_SpawnItemEx ("MVP_APCWheel",96,48,4,FRandom (6,-6),FRandom (24,32),FRandom (6,12));
-				A_SpawnItemEx ("MVP_APCWheel",-32,48,4,FRandom (6,-6),FRandom (24,32),FRandom (6,12));
+				A_SpawnItemEx ("MVP_APCWheel",96,48,4,FRandom (6,-6),FRandom (16,24),FRandom (6,12));
+				A_SpawnItemEx ("MVP_APCWheel",-32,48,4,FRandom (6,-6),FRandom (16,24),FRandom (6,12));
 				
 				Actor Boom = Spawn ("MVP_BigExplosion",Pos);
 				Boom.MaxTargetRange = 384;
@@ -425,6 +433,7 @@ Class MVP_APCWreck : MVP_APCProp
 		
 		+NoDamage;
 		Tag "Armored Personnel Carrier (Wreck)";
+		Obituary "%o got burnt out by an APC wreckage";
 	}
 	
 	Override Void Tick() {Actor.Tick();}
@@ -512,7 +521,7 @@ Class MVP_APCWreck : MVP_APCProp
 		Bool NoThrust = bNoDamageThrust; //In case it was actually on already for some reason.
 		SetOrigin (KAI_Math.Vec3OffsetRelative(Self,(32,-48,24)),False); //Makes the fire damage occur at roughly the actual position it should be, instead of the APC's center.
 		bNoDamageThrust = True;
-		A_Explode (1,64,XF_HURTSOURCE|XF_EXPLICITDAMAGETYPE,False,64,damagetype:'Fire');
+		A_Explode (1,64,XF_HURTSOURCE|XF_EXPLICITDAMAGETYPE|XF_NOTMISSILE,False,64,damagetype:'Fire');
 		bNoDamageThrust = False;
 		SetOrigin (OldPos,False);
 	}

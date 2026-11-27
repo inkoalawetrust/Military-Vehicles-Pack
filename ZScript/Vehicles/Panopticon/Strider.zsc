@@ -1,6 +1,7 @@
 //FIXME:
 //The climb preperation frame (PNS1R1-8) has the foot spikes appearing over the top of the Striders' feet.
 //IIRC one of the grenade frames is missing brightmaps.
+//It causes stack overflows sometimes, it also seems to be preceded by it doing its sight alert sound, so it might be losing the target and entering a loop.
 
 //BUG:
 //It (Sometimes at least) VM aborts from OnProjectileDeflect() in MVP_GenericShit when it tries deflecting a projectile?
@@ -367,13 +368,16 @@ Class MVP_Strider : MVP_Humanoid
 				VelReduction = Clamp (VelReduction,0.25,INT.MAX);
 				ForEach (Bug : IMFALLINGOVERHERE)
 				{
-					Double Force = Mass * PostCrushVel;
-					Int ImpactDamage = Force/25;
-					Bug.DamageMobj (Self,Self,ImpactDamage,'Crush');
-					PostCrushVel -= VelReduction*(Bug.Mass/100); //Reduce fall speed for every bug squashed before applying it back in.
-					PostCrushVel = Clamp (PostCrushVel,0,INT.MAX);
-					//Play impact sound on each victim based on impact velocity.
-					Bug.A_StartSound (Bug.bNoBlood ? "SFX/MetalHit" : "SFX/FleshHit",CHAN_AUTO,CHANF_OVERLAP,KAI_Math.LinearMap(Force,100,2500000,0.075,1.0),0.65);
+					If (Bug)
+					{
+						Double Force = Mass * PostCrushVel;
+						Int ImpactDamage = Force/25;
+						Bug.DamageMobj (Self,Self,ImpactDamage,'Crush');
+						PostCrushVel -= VelReduction*(Bug.Mass/100); //Reduce fall speed for every bug squashed before applying it back in.
+						PostCrushVel = Clamp (PostCrushVel,0,INT.MAX);
+						//Play impact sound on each victim based on impact velocity.
+						Bug.A_StartSound (Bug.bNoBlood ? "SFX/MetalHit" : "SFX/FleshHit",CHAN_AUTO,CHANF_OVERLAP,KAI_Math.LinearMap(Force,100,2500000,0.075,1.0),0.65);
+					}
 				}
 				
 				Vel.Z = -PostCrushVel;
@@ -665,7 +669,7 @@ Class MVP_Strider : MVP_Humanoid
 		
 		Bool WhackTarget = KAI_CheckMeleeRange (Target,flags:CMR_3DDISTANCE);
 		Actor NearestMeleeEnemy; //TL;DR Allow the strider to also kick other nearby enemies when surrounded.
-		//BUG: This causes it to often kick corpses too, despite FindNearestEnemy() filtering them out, of course. But hey, at least it's funny.
+		//BUG: This causes it to often kick corpses too, despite FindNearestEnemy() filtering them out, of course. But hey, at least it's funny. UPDATE: Might not be the case anymore now that the function uses (my!) native code.
 		If (!WhackTarget)
 		{
 			NearestMeleeEnemy = FindNearestEnemy ( Radius+(MeleeRange*2) );
@@ -752,7 +756,7 @@ Class MVP_Strider : MVP_Humanoid
 		FirePos = MVP_StriderAttackPos (ATTACK_LASER);
 		If (!User_NoLaser && Dist <= 512 && Target.Health <= 400 && Target.ApplyDamageFactor ('Laser',2) > 0 && KAI_CheckLOF (Target,50,checkoffsets:FirePos,TLOF_FaceOther,aimpos:GetFAFAimPos(Target,FirePos)))
 		{
-			Int Chance = Random (-8,60);
+			Int Chance = Random (0,64);
 			//Normal TryMove() monsters have a higher standard of speed to count as "fast", no, I'm not using the target predictions' convoluted move division handling lol.
 			If (Target.Speed >= (IsTeleportingMonster (Target) ? 16 : 9))
 				Chance += Random (4,8);
@@ -761,7 +765,7 @@ Class MVP_Strider : MVP_Humanoid
 			If (!Target.Player && Target.PainChance >= 10)
 				Chance += Random (4,8);
 			//Despite the target being an NPC (or it SHOULD be based on all the other code here!), it's ALSO on the projectile list, like the loitering drones, uh oh!
-			If (KAIHandler.ProjectileList.Find(Target))
+			If (KAIHandler.ProjectileList.Find(Target) != KAIHandler.ProjectileList.Size())
 				Chance += 48; //Time to freak the fuck out!
 			
 			//Target rich environment
@@ -1711,7 +1715,6 @@ Class MVP_Strider : MVP_Humanoid
 		If (JumpFlags & SJUMP_STRAFE && FireDelay <= 0 && (JumpDir == JDIR_BACK || JumpDir == JDIR_LEFT || JumpDir == JDIR_RIGHT))
 		{
 			//No jump target, look for another one.
-			//BUG: When dodge firing, it will sometimes decide to target dead enemies for some reason.
 			If (IsDead(JumpTarget))
 			{
 				Vector3 Real = Pos;
@@ -2622,7 +2625,8 @@ Class MVP_Strider : MVP_Humanoid
 					Null,
 					LAF_NORANDOMPUFFZ|LAF_NOIMPACTDECAL|LAF_OVERRIDEZ,
 					offsetz:LaserPos.Z);
-					MVP_BeamParticle.SpawnBeam (Pos.PlusZ(LaserPos.Z),Target.Pos.PlusZ(Target.Height/2),failchance:15,-0.1);
+					
+					If (Target) MVP_BeamParticle.SpawnBeam (Pos.PlusZ(LaserPos.Z),Target.Pos.PlusZ(Target.Height/2),failchance:15,-0.1);
 				}
 			}
 			#### # 0
@@ -2768,9 +2772,12 @@ Class MVP_Strider : MVP_Humanoid
 					A_Face (MeleeTarget);
 					
 					Int Dmg = MeleeTarget.DamageMobj (Self,Self,10*Random (15,25),'Crush');
-					TraceBleed (Dmg,MeleeTarget);
-					If (!MeleeTarget.bNoBlood) //Plap
-						A_StartSound ("SFX/FleshHit",flags:CHANF_OVERLAP);
+					If (MeleeTarget)
+					{
+						TraceBleed (Dmg,MeleeTarget);
+						If (!MeleeTarget.bNoBlood) //Plap
+							A_StartSound ("SFX/FleshHit",flags:CHANF_OVERLAP);
+					}
 					A_StartSound ("Vehicle/Strider/Stomp",flags:CHANF_OVERLAP,0.7);
 				}
 			}

@@ -103,6 +103,9 @@ Class MVP_ArmyTruck : MVP_BaseVehicle
 		
 		If (MOD == 'Melee')
 			Return MeleeObituaries [Random (0,MeleeObituaries.Size() - 1)];
+			
+		If (Inflictor == Self && (MOD == 'Explosion' || MOD == 'Explosive'))
+			Return "%o got blown up by an exploding vehicle";
 		
 		Return Super.GetObituary (Victim, Inflictor, MOD, PlayerAttack);
 	}
@@ -531,7 +534,7 @@ Class MVP_ArmyTruck : MVP_BaseVehicle
 		Death:
 			TRK1 H 7 Bright
 			{
-				A_Explode (384,256,XF_HURTSOURCE|XF_EXPLICITDAMAGETYPE,True,damagetype:'Explosion');
+				A_Explode (384,256,XF_HURTSOURCE|XF_EXPLICITDAMAGETYPE|XF_NOTMISSILE,True,damagetype:'Explosion');
 				A_StartSound (DeathSound,CHAN_BODY,attenuation:0.5);
 				A_StopSound (CHAN_IDLING);
 				A_StopSound (CHAN_MOVING);

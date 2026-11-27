@@ -336,6 +336,7 @@ Class MVP_Tracer : KAI_Tracer
 	}
 }
 
+//TODO: VT models are coming (https://github.com/UZDoom/UZDoom/pull/2064), so switch the tracers to that when that happens!
 Class MVP_ModelTracer : KAI_TracerActor
 {
 	Default
@@ -466,7 +467,6 @@ Class MVP_GroundDustSpawner : Actor
 		//Spawn random dust actors on the ground, the closer to the ground, the more dust spawned.
 		For (Int I = DustCount; 0 <= I; I--)
 		{
-			//Dust = Spawn (DustClasses[Random(0,DustClasses.Size()-1)],Vec3Offset (FRandom (Threshold,-Threshold),FRandom(Threshold,-Threshold),0));
 			Let Dust = Random (1,3) == 3 ? Level.SpawnVisualThinker ("MVP_GroundDustAlt") : Level.SpawnVisualThinker ("MVP_GroundDust");
 			
 			Dust.Pos.XY = Level.Vec2Offset (Pos.XY, (FRandom (Threshold,-Threshold),FRandom(Threshold,-Threshold)) );
@@ -489,6 +489,9 @@ Class MVP_GroundDust : VisualThinker
 {
 	Float RollSpeed;
 	Int Tics;
+	Bool Moves; //The dust can move.
+	Float Grow;
+	Const StepHeight = 32;
 	Override Void PostBeginPlay()
 	{
 		Super.PostBeginPlay();
@@ -502,13 +505,24 @@ Class MVP_GroundDust : VisualThinker
 	{
 		Super.Tick();
 		
-		If (!IsFrozen())
+		If (IsFrozen())
+			Return;
+		
+		If (Moves)
 		{
-			Roll += RollSpeed;
-			Tics++;
-			If (Tics >= 25)
-				Destroy();
+			Pos = Level.Vec3Offset (Pos,Vel);
+			Float SecZ = CurSector.NextLowestFloorAt (Pos.X,Pos.Y,Pos.Z,FFCF_3DRESTRICT,StepHeight);
+			If (Abs(SecZ - Prev.Z) >= StepHeight) //Move too high up or down, revert.
+				Pos = Prev;
+			Else
+				Pos.Z = SecZ; //Stay on the floor.
 		}
+		
+		Scale *= Grow;
+		Roll += RollSpeed;
+		Tics++;
+		If (Tics >= 25)
+			Destroy();
 	}
 }
 
@@ -525,14 +539,25 @@ Class MVP_GroundDustAlt : MVP_GroundDust
 	
 	Override Void Tick()
 	{
-		Super.Tick();
+		VisualThinker.Tick();
 		
-		If (!IsFrozen())
+		If (IsFrozen())
+			Return;
+		
+		If (Moves)
 		{
-			Roll += RollSpeed;
-			Tics++;
-			If (Tics >= 35)
-				Destroy();
+			Pos = Level.Vec3Offset (Pos,Vel);
+			Float SecZ = CurSector.NextLowestFloorAt (Pos.X,Pos.Y,Pos.Z,FFCF_3DRESTRICT,StepHeight);
+			If (Abs(SecZ - Prev.Z) >= StepHeight) //Move too high up or down, revert.
+				Pos = Prev;
+			Else
+				Pos.Z = SecZ; //Stay on the floor.
 		}
+		
+		Scale *= Grow;
+		Roll += RollSpeed;
+		Tics++;
+		If (Tics >= 35)
+			Destroy();
 	}
 }

@@ -304,8 +304,6 @@ Class MVP_BMPTTurret : MVP_MBTTurret
 					}
 				}
 			}
-			//MBT1 ##### 1 {Frame = UpdateBMPTElevation (6,0,3); /*G, A, D*/}
-			//Goto Fire.ATGM+141; //DEBUG: Loop the missile launcher sequence to test the changing pod positions.
 			Goto See;
 		Death:
 			MBTD G 1

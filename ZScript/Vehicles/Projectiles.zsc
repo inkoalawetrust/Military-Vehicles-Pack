@@ -1,4 +1,5 @@
 //Generic projectiles used by multiple vehicles.
+//TODO: VISUAL THINKER CASINGS. Especially for the ones you'd expect a ton of like bullets.
 
 Class MVP_LargeRifleBullet : MVP_BaseProjectile
 {

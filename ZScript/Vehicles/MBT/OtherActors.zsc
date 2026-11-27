@@ -9,8 +9,9 @@ Class MVP_MBTFireEffect : KAI_MixinActor
 		MeleeRange 96; //The range around the explosion in which actors take it's full damage.
 		Damage 500; //The damage of the explosion, this property can only be changed with the SetDamage() function.
 		RadiusDamageFactor 0.35; //How much distance off the ground affects the firing effect. 1 is a direct conversion of: 1 MU of the ground = 1 less dust cloud
-		ReactionTime 64; //How much smoke to spawn.
-		Threshold 256; //How far to spawn dust.
+		ReactionTime 128; //How much smoke to spawn.
+		Threshold 0; //How far to spawn dust.
+		Speed 0; //How fast the blast and dust move forward. Using the actors' angle and pitch.
 		
 		+NeverTarget;
 		+NotAutoaimed;
@@ -18,6 +19,14 @@ Class MVP_MBTFireEffect : KAI_MixinActor
 		+NoGravity;
 		+AlwaysPuff; //Spawn default shockwave ring.
 	}
+	
+	Override Void PostBeginPlay()
+	{
+		Super.PostBeginPlay();
+		
+		Vel = KAI_Math.AngleToVector3D (Angle,Pitch,Speed);
+	}
+	
 	DynamicLight Light;
 	States
 	{
@@ -48,24 +57,68 @@ Class MVP_MBTFireEffect : KAI_MixinActor
 					Light.Args[2] = 13;
 				}
 				
-				Actor Duster = Spawn ("MVP_GroundDustSpawner",Pos);
-				//Pass parameters to spawner.
-				Duster.RadiusDamageFactor = RadiusDamageFactor;
-				Duster.ReactionTime = ReactionTime;
-				Duster.Threshold = Threshold;
+				//SPAWN EXPANDING DUST CONE
+				Int FunnelSize = 32;
+				Int SmokeFactor = (Pos.Z - FloorZ) * RadiusDamageFactor;
+				Int DustCount = ReactionTime - SmokeFactor; //Decrement the dust to spawn the further off the ground the blast is.
+				//Console.Printf ("Ground height: %.2f, Dust count %d, SmokeFactor %d",(Pos.Z - FloorZ),DustCount,SmokeFactor);
+				Actor Dust;
+				//Spawn random dust actors on the ground, the closer to the ground, the more dust spawned.
+				For (Int I = DustCount; 0 <= I; I--)
+				{
+					Let Dust = Random (1,3) == 3 ? Level.SpawnVisualThinker ("MVP_GroundDustAlt") : Level.SpawnVisualThinker ("MVP_GroundDust");
+					
+					Dust.Pos.XY = Pos.XY;
+					Dust.Pos.Z = GetZAt (Dust.Pos.X,Dust.Pos.Y,flags:GZF_ABSOLUTEPOS)+0.05;
+					//If the dust is out of bounds, or the height difference from the explosions' ground level is too high, remove it.
+					If (!Level.IsPointInLevel (Dust.Pos) || (FloorZ - Dust.Pos.Z) > 64 || Dust.Pos.Z > Pos.Z+16 || Level.Vec2Diff(Dust.Pos.XY,Pos.XY).LengthSquared() > Threshold*Threshold)
+						Dust.Destroy();
+					
+					Dust.Scale *= FRandom (0.6f,2.6f)*Scale.X;
+					MVP_GroundDust(Dust).RollSpeed = 2*FRandom (0.75,1.5); //Set roll speed, doesn't work for MVP_GroundDust3 though, which doesn't use it.
+					MVP_GroundDust(Dust).Grow = FRandom (1.020f,1.035f);
+					MVP_GroundDust(Dust).Moves = True;
+					Dust.Vel = KAI_Math.AngleToVector3D (Angle+Random (-FunnelSize,FunnelSize),Pitch,Speed*FRandom (0.01f,0.35f));
+					If (Random (0,255) < 112 && Dust Is "MVP_GroundDust") Dust.Vel.Z = FRandom(0.5f,1.0f);
+					If (Random (0,255) < 64) Dust.SetRenderStyle (STYLE_ADD);
+				}
 			}
 			MBTF A 1
 			{
-				Light.Args[3] += 24;
+				//Actor Mirage = Spawn ("MVP_MBTFireEidolon",Pos);
+				//If (Mirage) Mirage.Vel = KAI_Math.AngleToVector3D (Angle,Pitch,Speed-16);
+				
+				Light.Args[3] += 32;
 				MakeAlliesImmuneToExplosion (Target, MaxTargetRange);
 				A_Explode (Damage,MaxTargetRange,0,True,MeleeRange);
 				RemoveAllyExplosionImmunity();
 			}
-			MBTF BCD 1 {Light.Args[3] += 24;}
-			MBTF EF 2 {Light.Args[3] += 24;}
-			MBTF G 2 {Light.Args[3] = 96;}
+			MBTF BC 1 {Light.Args[3] += 32;}
+			MBTF DEF 1 {Light.Args[3] += 32;}
+			MBTF G 1 {Light.Args[3] = 96;}
 			TNT1 A 0 {If (Light) Light.Destroy();} //Fire over, get rid of the light.
 			MBTF HI 2;
+			Stop;
+	}
+}
+
+Class MVP_MBTFireEidolon : Actor //Crap attempt at making the explosion more of a "cone", will remove later
+{
+	Default
+	{
+		RenderStyle "Add";
+		Alpha 0.75;
+		
+		+NeverTarget;
+		+NotAutoaimed;
+		+Bright;
+		+NoGravity;
+	}
+	States
+	{
+		Spawn:
+			MBTF BC 3;
+			MBTF DEFG 1;
 			Stop;
 	}
 }
