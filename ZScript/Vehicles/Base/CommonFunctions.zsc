@@ -675,16 +675,16 @@ Mixin Class MVP_SharedFunctions
 	//Spawn a smart marine (Cool and smart), or fall back to spawning ZDoom marines (Cringe and dumb) if unavailable.
 	Actor SpawnMarine (Vector3 Position = (0,0,0), Bool FollowVehicle = False, Bool SpawnRunning = False)
 	{
-		Name CustomMarine = 'SM_Marine';
+		Name SmartMarine = 'SM_Marine';
 		Name MarineGroup = 'SM_MarineGroup';
 		Class<Actor> WhatToSpawn;
 		Actor Spawnee;
 		
 		If (CustomMarinesAvailable())
-			WhatToSpawn = CustomMarine;
-		//Smart Marines aren't loaded, so spawn shitty ZDoom marines instead.
+			WhatToSpawn = SmartMarine;
+		//Smart Marines aren't loaded, so spawn the fallback marine.
 		Else
-			WhatToSpawn = "MarineChaingun";
+			WhatToSpawn = "MVP_CrapMarine";
 		
 		Spawnee = Spawn (WhatToSpawn,KAI_Math.Vec3OffsetRelative (Self,Position,flags:KAI_Math.V3R_ANGLEONLY),ALLOW_REPLACE);
 		If (Target != Goal)
@@ -694,11 +694,9 @@ Mixin Class MVP_SharedFunctions
 		Spawnee.bSummonedMonster = True; //Mark marines as being spawned from another actor.
 		
 		Spawnee.Angle = Self.Angle;
-		If (FollowVehicle && Spawnee Is CustomMarine)
+		If (FollowVehicle)
 		{
 			KAI_Actor(Spawnee).SetNPCOrder (KAI_Actor.ORDER_FOLLOW,False,Self);
-			//Spawnee.Master = Self;
-			//Spawnee.bDontFollowPlayers = True;
 			//Add dropped marines to the vehicles' group. Create the group if there's not one already.
 			If (!VehicleGroup)
 			{
@@ -709,15 +707,7 @@ Mixin Class MVP_SharedFunctions
 				VehicleGroup.AddNPCToGroup (Spawnee);
 		}
 		
-		//At least try to make the default ZDoom marines a bit smarter.
-		If (WhatToSpawn != CustomMarine)
-		{
-			Spawnee.Speed = 16;
-			Spawnee.bSeeFriendlyMonsters = True;
-			Spawnee.FriendlySeeBlocks = 16;
-			Spawnee.bAvoidMelee = Spawnee.bAvoidHazards = True;
-		}
-		Else
+		If (WhatToSpawn == SmartMarine)
 		{
 			Name DeployToken = 'SM_VehicleDropToken';
 			//Helps when a vehicle drops multiple marines, so they don't get stuck.
