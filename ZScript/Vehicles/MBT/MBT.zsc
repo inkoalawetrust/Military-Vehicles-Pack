@@ -101,7 +101,7 @@ Class MVP_MBT : MVP_BaseVehicle
 			//Handles the random color choice that is performed if the color name given is "Random".
 			If (User_Color ~== "Random")
 			{
-				Static Const String ColorArray[] = {"White","Black","Yellow","Orange","Red","Blue","Olive","Default"}; //Contains all the valid color names.
+				Static Const String ColorArray[] = {"White","Black","Yellow","Orange","Red","Blue","Olive","Desert","Default"}; //Contains all the valid color names.
 				
 				User_Color = ColorArray[Random(0,ColorArray.Size()-1)]; //Randomly picks a color string.
 			}

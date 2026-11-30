@@ -83,7 +83,7 @@ Class MVP_KamikazeDrone : MVP_BaseFlyer
 		Super.PostBeginPlay();
 		
 		If (!User_Landed) StartFlight();
-		MissileState = MeleeState = SeeState; //We do have attacks, yes.
+		MissileState = MeleeState = SeeState; //We do have an attack, yes.
 		HazardTags.Push ("Drone");
 		HazardTags.Push ("Explosive");
 		If (KAIHandler) KAIHandler.RemoveFromVehicleList (Self); //Don't count the flying bombs as vehicles.
@@ -95,7 +95,7 @@ Class MVP_KamikazeDrone : MVP_BaseFlyer
 		If (IsFrozen())
 			Return;
 		
-		bDontFollowPlayers = True; //No idea what's turning it off.
+		bDontFollowPlayers = True; //HACK: No idea what's turning it off.
 		
 		//Still keep the debug stuff though.
 		If (DebugPoint)
@@ -114,16 +114,16 @@ Class MVP_KamikazeDrone : MVP_BaseFlyer
 			Switch (Frame)
 			{
 				Case 3: //A
-					Frame = LeanFlyerAround (4,8,0); // E, I, A
+					Frame = LeanFlyerAround (FRAME_E,FRAME_I,FRAME_A); // E, I, A
 					Break;
 				Case 0: //B
-					Frame = LeanFlyerAround (5,9,1); // F, J, B
+					Frame = LeanFlyerAround (FRAME_F,FRAME_J,FRAME_B); // F, J, B
 					Break;
 				Case 1: //C
-					Frame = LeanFlyerAround (6,10,2); // G, K, C
+					Frame = LeanFlyerAround (FRAME_G,FRAME_K,FRAME_C); // G, K, C
 					Break;
 				Case 2: //D
-					Frame = LeanFlyerAround (7,11,3); // H, L, D
+					Frame = LeanFlyerAround (FRAME_H,FRAME_L,FRAME_D); // H, L, D
 					Break;
 				Default:
 					Break;
@@ -149,7 +149,7 @@ Class MVP_KamikazeDrone : MVP_BaseFlyer
 	{
 		Int Res = Super.TakeSpecialDamage (Inflictor,Source,Damage,DamageType);
 		
-		If (Source Is "MVP_KamikazeDrone" && !IsActorHostile(Source)) //Drones can't harm each other even with their shrapnel.
+		If (Source Is "MVP_KamikazeDrone" && !IsActorHostile(Source)) //Drones can't harm each other even with their shrapnel, preventing chain reactions.
 			Res = 0;
 		
 		Return Res;

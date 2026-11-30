@@ -159,20 +159,20 @@ Class MVP_Quadcopter : MVP_BaseFlyer
 				Switch (Frame)
 				{
 					Case 2: //A
-						Frame = LeanFlyerAround (1,4,0,4,offset:SpriteRotation); // B, E, A
+						Frame = LeanFlyerAround (FRAME_B,FRAME_E,FRAME_A,4,offset:SpriteRotation); // B, E, A
 						Break;
 					Case 0: //B
-						Frame = LeanFlyerAround (2,5,0,4,offset:SpriteRotation); // C, F, A
+						Frame = LeanFlyerAround (FRAME_C,FRAME_F,FRAME_A,4,offset:SpriteRotation); // C, F, A
 						Break;
 					Case 1: //C
-						Frame = LeanFlyerAround (3,6,0,4,offset:SpriteRotation); // D, G, A
+						Frame = LeanFlyerAround (FRAME_D,FRAME_G,FRAME_A,4,offset:SpriteRotation); // D, G, A
 						Break;
 					Default:
 						Break;
 				}
 			}
 			Else If (Frame == 24) //We only care about frame Y.
-				Frame = LeanFlyerAround (22,23,24); //W, X, Y
+				Frame = LeanFlyerAround (FRAME_W,FRAME_X,FRAME_Y); //W, X, Y
 		}
 		Else
 		{
@@ -188,10 +188,10 @@ Class MVP_Quadcopter : MVP_BaseFlyer
 			
 			If (FirePitch >= 15)
 			{
-				If (Frame == 0) //A
-					Frame = 8; //I
-				Else If (Frame == 7) //H
-					Frame = 9; //J
+				If (Frame == FRAME_A) //A
+					Frame = FRAME_I; //I
+				Else If (Frame == FRAME_H) //H
+					Frame = FRAME_J; //J
 			}
 		}
 	}
@@ -641,7 +641,7 @@ Class MVP_Quadcopter : MVP_BaseFlyer
 		If (CurrentOrder == ORDER_STAY)
 		{
 			If (!Landed) Vel *= 0.9;
-			Else Frame = 14; //Stay at PND2O when on the ground.
+			Else Frame = FRAME_O; //Stay at PND2O when on the ground.
 			Return False;
 		}
 		
@@ -796,7 +796,7 @@ Class MVP_Quadcopter : MVP_BaseFlyer
 				}
 				
 				If (!Landed) KMT_3D_SpeedLimit (0,(0,0,0)); //Stand still.
-				Else Frame = 14; //VISUALLY stand still.
+				Else Frame = FRAME_O; //VISUALLY stand still.
 			}
 			Loop;
 		See:

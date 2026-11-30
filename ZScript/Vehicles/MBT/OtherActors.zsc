@@ -76,7 +76,7 @@ Class MVP_MBTFireEffect : KAI_MixinActor
 					
 					Dust.Scale *= FRandom (0.6f,2.6f)*Scale.X;
 					MVP_GroundDust(Dust).RollSpeed = 2*FRandom (0.75,1.5); //Set roll speed, doesn't work for MVP_GroundDust3 though, which doesn't use it.
-					MVP_GroundDust(Dust).Grow = FRandom (1.020f,1.035f);
+					MVP_GroundDust(Dust).Grow = FRandom (1.020f,1.05f);
 					MVP_GroundDust(Dust).Moves = True;
 					Dust.Vel = KAI_Math.AngleToVector3D (Angle+Random (-FunnelSize,FunnelSize),Pitch,Speed*FRandom (0.01f,0.35f));
 					If (Random (0,255) < 112 && Dust Is "MVP_GroundDust") Dust.Vel.Z = FRandom(0.5f,1.0f);
@@ -89,13 +89,14 @@ Class MVP_MBTFireEffect : KAI_MixinActor
 				//If (Mirage) Mirage.Vel = KAI_Math.AngleToVector3D (Angle,Pitch,Speed-16);
 				
 				Light.Args[3] += 32;
+				Light.SetOrigin (Pos,True);
 				MakeAlliesImmuneToExplosion (Target, MaxTargetRange);
 				A_Explode (Damage,MaxTargetRange,0,True,MeleeRange);
 				RemoveAllyExplosionImmunity();
 			}
-			MBTF BC 1 {Light.Args[3] += 32;}
-			MBTF DEF 1 {Light.Args[3] += 32;}
-			MBTF G 1 {Light.Args[3] = 96;}
+			MBTF BC 1 {Light.Args[3] += 32; Light.SetOrigin (Pos,True);}
+			MBTF DEF 1 {Light.Args[3] += 32; Light.SetOrigin (Pos,True);}
+			MBTF G 1 {Light.Args[3] = 96; Light.SetOrigin (Pos,True);}
 			TNT1 A 0 {If (Light) Light.Destroy();} //Fire over, get rid of the light.
 			MBTF HI 2;
 			Stop;

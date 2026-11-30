@@ -1,7 +1,7 @@
 //FIXME:
 //The climb preperation frame (PNS1R1-8) has the foot spikes appearing over the top of the Striders' feet.
 //IIRC one of the grenade frames is missing brightmaps.
-//It causes stack overflows sometimes, it also seems to be preceded by it doing its sight alert sound, so it might be losing the target and entering a loop.
+//It causes stack overflows sometimes, it also seems to be preceded by it doing its sight alert sound, so it might be losing the target and entering a state jump loop.
 
 //BUG:
 //It (Sometimes at least) VM aborts from OnProjectileDeflect() in MVP_GenericShit when it tries deflecting a projectile?
