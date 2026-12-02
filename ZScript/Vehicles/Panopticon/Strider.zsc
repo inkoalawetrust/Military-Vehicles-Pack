@@ -1345,7 +1345,9 @@ Class MVP_Strider : MVP_Humanoid
 		//BUG: Probably prevents  ̶m̶a̶r̶i̶n̶e̶s̶ striders from climbing at all when running to cover.
 		(!KAI_Math.IsEmptyVector3 (CoverPos) || Level.Vec3Diff (Pos,CoverPos).Length() > Radius*1.2))
 		{
-			If (KAI_HandleClimbing(ClimbPos,JumpPos,"Climb","Jump.Up",0.8,JumpFac))
+			Bool Climbing;
+			[Climbing, ClimbPos, JumpPos] = KAI_HandleClimbing("Climb","Jump.Up",0.8,JumpFac);
+			If (Climbing)
 				Return True;
 		}
 		
@@ -2872,6 +2874,7 @@ Class MVP_Strider : MVP_Humanoid
 			}
 			Goto See;
 		Climb:
+			#### # 1; //HACK: WAIT FOR A TICK FOR KAI_HANDLECLIMBING() TO RETURN AND SET CLIMBPOS.
 			PNS1 R 6 Fast Slow
 			{
 				Crouching = False;
@@ -3019,6 +3022,7 @@ Class MVP_Strider : MVP_Humanoid
 				Goto See;
 			//Special state for climbing by jumping up. The JumpPos is pre-set for the climb handling during MVP_StriderParkour().
 			Jump.Up:
+				#### # 1; //HACK: WAIT FOR A TICK FOR KAI_HANDLECLIMBING() TO RETURN AND SET JUMPPOS.
 				PNS0 Y 0
 				{
 					//Double JumpVel = Sqrt(2 * (GetGravity()*GameTicRate) * Abs(JumpPos.Z - Pos.Z));
