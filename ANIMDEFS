@@ -84,9 +84,15 @@ Texture GroundDust2
 	Pic SMK6M0 Tics 2
 
 Texture SparkAnim
-	Pic SPKYA0 Tics 2
-	Pic SPKYB0 Tics 2
-	Pic SPKYC0 Tics 2
-	Pic SPKYD0 Tics 2
-	Pic SPKYE0 Tics 2
-	Pic SPKYF0 Tics 2
+	Pic SPKYA0 Tics 4
+	Pic SPKYB0 Tics 4
+	Pic SPKYC0 Tics 4
+	Pic SPKYD0 Tics 4
+	Pic SPKYE0 Tics 4
+	Pic SPKYF0 Tics 4
+
+Texture BulletCasingParticle
+	Pic BUL1D0 Rand 2 4
+	Pic BUL1E0 Rand 2 4
+	Pic BUL1F0 Rand 2 4
+	Pic BUL1G0 Rand 2 4

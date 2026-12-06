@@ -319,6 +319,13 @@ Mixin Class MVP_SharedNonVehicleFunctions
 			}
 		}
 	}
+	
+	Void MVP_SpawnCasingParticle (Vector3 Offsets = (0,0,0), Vector3 Velocity = (0,0,0), Vector2 VTScale = (0.2,(0.2/1.2)) )
+	{
+		Velocity.XY = RotateVector(Velocity.XY,Angle);
+		Let VT = KVT_Base(VisualThinker.Spawn ("MVP_BulletCasing",Null,KAI_Math.Vec3OffsetRelative(Self,Offsets),Vel + Velocity,scale:VTScale));
+		If (VT) VT.Owner = Self; //Don't hit self.
+	}
 }
 
 Mixin Class MVP_SharedFunctions

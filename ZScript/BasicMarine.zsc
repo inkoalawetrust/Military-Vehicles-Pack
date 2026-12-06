@@ -62,20 +62,6 @@ Class MVP_CrapMarine : KAI_Humanoid
 	
 	Override Void AfterOrderChange (NPCOrders OldOrder, Bool Increment, Actor Commander, Bool IgnoreAllegiance, Bool FromACS)
 	{
-		Switch (CurrentOrder)
-		{
-			Case ORDER_FOLLOW:
-				Console.Printf ("crap marine is following");
-				Break;
-			Case ORDER_wander:
-				Console.Printf ("crap marine is roaming");
-				Break;
-			Case ORDER_stay:
-				Console.Printf ("crap marine is standing");
-				Break;
-			Default:
-		}
-		
 		//Have marine idle to follow whatever actor, or if they are in the spawn state and set to wander aimlessly.
 		If ((CurrentOrder == ORDER_FOLLOW || CurrentOrder == ORDER_WANDER) && IsInState (Self,"Spawn"))
 		{

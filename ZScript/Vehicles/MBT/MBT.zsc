@@ -2144,7 +2144,7 @@ Class MVP_MBTRWS : MVP_BaseTurret
 				A_StartSound (AttackSound,CHAN_WEAPON,CHANF_OVERLAP,1.0,0.3);
 				Actor Proj = A_SpawnProjectile ("MVP_LargeRifleBullet",12,-8,flags:CMF_AIMDIRECTION,Pitch); //pew pew
 				AddProjectileSpread (Proj,(0.8,-0.8),(1.0,-1.0));
-				A_SpawnItemEx ("MVP_BulletCasing",-32,32,8,FRandom(2,-2),FRandom(8,14),FRandom(6,12));
+				MVP_SpawnCasingParticle ((-32,32,8),(FRandom(2,-2),FRandom(8,14),FRandom(6,12)));
 				Frame = UpdateRWSElevation (25,19,21,23); //Z, T, V, X
 			}
 			MMBT # 1
@@ -2313,9 +2313,7 @@ Class MVP_MBTRWSMinigun : MVP_MBTRWS
 				Actor Proj = A_SpawnProjectile ("MVP_RifleBullet",8,flags:CMF_AIMDIRECTION,Pitch);
 				AddProjectileSpread (Proj,(0.8,-0.8),(1.0,-1.0));
 				A_StartSound (AttackSound,CHAN_WEAPON,CHANF_OVERLAP,1.0,0.4);
-				Actor Casing; Bool B;
-				[B, Casing] = A_SpawnItemEx ("MVP_BulletCasing",-16,-3,8,FRandom(1,-1),FRandom(-6,-10),FRandom(6,10));
-				Casing.Scale.X = 0.125; Casing.Scale.Y = 0.104166;
+				MVP_SpawnCasingParticle ((-16,-3,8),(FRandom(1,-1),FRandom(-6,-10),FRandom(6,10)),(0.125,0.104166));
 				Frame = UpdateRWSElevation (13,7,9,11); //N, H, J, L
 				ShotsFired++;
 			}

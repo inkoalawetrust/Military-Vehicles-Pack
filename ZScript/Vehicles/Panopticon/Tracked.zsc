@@ -582,10 +582,9 @@ Class MVP_GunDroneTurret : MVP_BaseTurret
 			AddProjectileSpread (Proj,(0.8,-0.8),(0.8,-0.8));
 		Else
 			AddProjectileSpread (Proj,(0.3,-0.3),(0.3,-0.3));
-		[B, Proj] = A_SpawnItemEx ("MVP_BulletCasing",0,-2,8,FRandom(2,-2),FRandom(2,6),FRandom(1,3));
+		MVP_SpawnCasingParticle ((0,2,8),(FRandom(2,-2),FRandom(2,6),FRandom(1,3)),(0.1,0.083333));
 		If (Master) //Recoil the drone back.
 			Master.Vel += KAI_Math.AngleToVector3D (Angle,Pitch,-0.75);
-		Proj.Scale.X = 0.1; Proj.Scale.Y = 0.083333; 
 		Frame = UpdateTurretElevation (FRAME_F,FRAME_B,FRAME_D,FRAME_D); //F, B, D, D
 	}
 	
@@ -1424,7 +1423,7 @@ Class MVP_BigGunDroneTurret : MVP_GunDroneTurret
 			Default:
 				Break; //No spread since something is wrong anyway if we got here.
 		}
-		[B, Proj] = A_SpawnItemEx ("MVP_BulletCasing",0,-6,16,FRandom(4,-4),FRandom(4,8),FRandom(3,8));
+		MVP_SpawnCasingParticle ((0,6,16),(FRandom(4,-4),FRandom(4,8),FRandom(3,8)),(0.125,0.104166));
 		If (Master) //Recoil the drone back.
 		{
 			If (!(MVP_BigGunDrone(Master) && MVP_BigGunDrone(Master).InCover))
@@ -1432,7 +1431,6 @@ Class MVP_BigGunDroneTurret : MVP_GunDroneTurret
 			Else
 				Master.Vel += KAI_Math.AngleToVector3D (Angle,Pitch,-0.1);
 		}
-		Proj.Scale.X = 0.125; Proj.Scale.Y = 0.104166;
 		Frame = UpdateTurretElevation (FRAME_J,FRAME_F,FRAME_H,FRAME_H); //J, F, H, H
 	}
 	

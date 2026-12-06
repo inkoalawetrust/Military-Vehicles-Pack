@@ -1734,8 +1734,7 @@ Class MVP_Strider : MVP_Humanoid
 				A_StartSound ("Vehicle/APC/SmallMGFire",CHAN_WEAPON,CHANF_OVERLAP,1.0,0.5);
 				Bool B; Actor Proj = A_SpawnProjectile ("MVP_RifleBullet",FirePos.Z,flags:CMF_AIMDIRECTION,Pitch); //pew pew
 				AddProjectileSpread (Proj,(1.25,-1.25),(1.25,-1.25));
-				[B, Proj] = A_SpawnItemEx ("MVP_BulletCasing",0,0,FirePos.Z,FRandom(4,-4),FRandom(4,8),FRandom(3,8));
-				Proj.Scale.X = 0.125; Proj.Scale.Y = 0.104166;
+				MVP_SpawnCasingParticle ((0,0,FirePos.Z),(FRandom(4,-4),FRandom(4,8),FRandom(3,8)),(0.125,0.104166));
 				
 				Switch (JumpDir)
 				{
@@ -2359,8 +2358,7 @@ Class MVP_Strider : MVP_Humanoid
 				Vector3 FireOfs = MVP_StriderAttackPos (ATTACK_MACHINEGUN);
 				Bool B; Actor Proj = A_SpawnProjectile ("MVP_RifleBullet",FireOfs.Z,flags:CMF_AIMDIRECTION,Pitch); //pew pew
 				AddProjectileSpread (Proj,(0.75,-0.75),(0.75,-0.75));
-				[B, Proj] = A_SpawnItemEx ("MVP_BulletCasing",0,0,FireOfs.Z,FRandom(4,-4),FRandom(4,8),FRandom(3,8));
-				Proj.Scale.X = 0.125; Proj.Scale.Y = 0.104166;
+				MVP_SpawnCasingParticle ((0,0,FireOfs.Z),(FRandom(4,-4),FRandom(4,8),FRandom(3,8)),(0.125,0.104166));
 				
 				If (!Crouching)
 				{
@@ -2467,10 +2465,8 @@ Class MVP_Strider : MVP_Humanoid
 				AddProjectileSpread (Proj,(0.75,-0.75),(0.75,-0.75));
 				
 				//Casings fall straight down
-				[B, Proj] = A_SpawnItemEx ("MVP_BulletCasing",0,FireOfs.Y,FireOfs.Z,FRandom(1,-1),FRandom(1,-1),0);
-				Proj.Scale.X = 0.125; Proj.Scale.Y = 0.104166;
-				[B, Proj] = A_SpawnItemEx ("MVP_BulletCasing",0,Abs(FireOfs.Y),FireOfs.Z,FRandom(1,-1),FRandom(1,-1),0);
-				Proj.Scale.X = 0.125; Proj.Scale.Y = 0.104166;
+				MVP_SpawnCasingParticle ((0,FireOfs.Y,FireOfs.Z),(FRandom(1,-1),FRandom(1,-1),0),(0.125,0.104166));
+				MVP_SpawnCasingParticle ((0,Abs(FireOfs.Y),FireOfs.Z),(FRandom(1,-1),FRandom(1,-1),0),(0.125,0.104166));
 				
 				If (!Crouching)
 					Frame = UpdateStriderElevation (FRAME_T,FRAME_A,FRAME_Q);

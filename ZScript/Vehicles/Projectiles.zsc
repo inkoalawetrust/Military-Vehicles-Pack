@@ -1,5 +1,6 @@
 //Generic projectiles used by multiple vehicles.
-//TODO: VISUAL THINKER CASINGS. Especially for the ones you'd expect a ton of like bullets.
+/*BUG: URGENT: OH FUCK, ALL THE EXPLODEY SHIT BREAKS WITH UDMF THRUSTERS. THE THRUSTERS AREN'T EXPOSED TO ZSCRIPT AT ALL BUT HOPEFULLY I SHOULD STILL BE ABLE TO FIX THIS.
+It seems to be a problem if the UDMF thruster has EVERYTHING enabled, all locations and types. Something like "only projectiles in air" works fine.*/
 
 Class MVP_LargeRifleBullet : MVP_BaseProjectile
 {
@@ -86,28 +87,50 @@ Class MVP_LargeRifleBullet : MVP_BaseProjectile
 	}
 }
 
-Class MVP_BulletCasing : Actor
+//TODO: Make sure it leaves splashes on flats when it lands! UPDATE: THIS CAN'T BE DONE IN ZSCRIPT EITHER, FUCK OFF.
+Class MVP_BulletCasing : KVT_Base
 {
-	Default
+	Int SpawnTick;
+	Int SprSpread; //Spread sprite checking overhead.
+	Bool Dropped;
+	
+	Override Void PostBeginPlay()
 	{
-		Radius 4;
-		Height 8;
-		XScale 0.2;
-		YScale 0.166667; //0.2 / 1.2
-		+NoBlockmap;
-		//+NoInteraction;
+		Texture = TexMan.CheckForTexture("BulletCasingParticle",TexMan.Type_Sprite);
+		//Scale = (0.2,(0.2/1.2)); //TODO: Flip horz scale for variety.
+		Flags |= SPF_LOCAL_ANIM;
+		SprSpread = Random (2,8);
+		
+		KVTFlags |= KVT_GRAVITY|KVT_COLLIDER;
+		
+		Super.PostBeginPlay(); //So the raycaster can be spawned;
 	}
-	States
+	
+	Override Void Tick()
 	{
-		Spawn:
-			BUL1 DEFG Random (2,4) A_CheckFloor ("Death");
-			Loop;
-		//Stay for 4 seconds, then fade over the course of 4 seconds.
-		Death:
-			BUL1 H 0 A_StartSound ("SFX/CasingImpact",volume:0.75,2.5);
-			BUL1 H 140;
-			BUL1 H 4 A_FadeOut (0.0142);
-			Wait;
+		Super.Tick();
+		
+		If ((Level.TotalTime - SpawnTick) & SprSpread == 0) //Every random set of ticks, check if we should change sprites.
+		{
+			If (Vel.Length() < 2) //Casing dropped.
+			{
+				If (!Dropped)
+				{
+					Dropped = True;
+					S_StartSoundAt (Pos,"SFX/CasingImpact",CHAN_BODY,volume:0.75,attenuation:2.5);
+					Texture = TexMan.CheckForTexture("BUL1H0",TexMan.Type_Sprite);
+				}
+				Alpha -= MVP_ParticleFade;
+				If (Alpha < 0)
+					Destroy();
+			}
+			Else //Wait no there it goes again.
+			{
+				Alpha = 1;
+				Dropped = False;
+				Texture = TexMan.CheckForTexture("BulletCasingParticle",TexMan.Type_Sprite);
+			}
+		}
 	}
 }
 
@@ -775,6 +798,7 @@ Class MVP_RocketFireSprite : MVP_Tracer
 	}
 }
 
+//MAYDO: Make it inherit from KVT_Base instead. For world collisions.
 Class MVP_RocketBackblastParticle : MVP_RocketFireSprite
 {
 	Override Void SetProperties()

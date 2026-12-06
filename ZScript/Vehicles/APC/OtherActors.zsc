@@ -132,7 +132,7 @@ Class MVP_APCMachineGun : MVP_BaseTurret
 				A_StartSound (AttackSound,CHAN_WEAPON,CHANF_OVERLAP,1.0,0.3);
 				Actor Proj = A_SpawnProjectile ("MVP_LargeRifleBullet",12,-8,flags:CMF_AIMDIRECTION,Pitch); //pew pew
 				AddProjectileSpread (Proj,(0.8,-0.8),(1.0,-1.0));
-				A_SpawnItemEx ("MVP_BulletCasing",-32,32,8,FRandom(2,-2),FRandom(8,14),FRandom(6,12));
+				MVP_SpawnCasingParticle ((-32,32,8),(FRandom(2,-2),FRandom(8,14),FRandom(6,12)));
 				Frame = UpdateTurretElevation (4,1,7,10); //E, B, H, K
 			}
 			APC3 # 3 Light ("50CalFiringLight") Bright //Left shot
@@ -141,7 +141,7 @@ Class MVP_APCMachineGun : MVP_BaseTurret
 				A_StartSound (AttackSound,CHAN_WEAPON,CHANF_OVERLAP,1.0,0.3);
 				Actor Proj = A_SpawnProjectile ("MVP_LargeRifleBullet",12,8,flags:CMF_AIMDIRECTION,Pitch); //pew pew
 				AddProjectileSpread (Proj,(0.8,-0.8),(1.0,-1.0));
-				A_SpawnItemEx ("MVP_BulletCasing",-32,-32,8,FRandom(2,-2),FRandom(-8,-14),FRandom(6,12));
+				MVP_SpawnCasingParticle ((-32,-32,8),(FRandom(2,-2),FRandom(-8,-14),FRandom(6,12)));
 				Frame = UpdateTurretElevation (5,2,8,11); //F, C, I, L
 			}
 			APC3 # 1
@@ -561,13 +561,10 @@ Class MVP_APCMGTurret : MVP_BaseTurret
 		Fire:
 			APC2 ###### 1
 			{
-				//A_FaceTarget (0,0,flags:FAF_MIDDLE);
 				Frame = UpdateTurretElevation (10,8,12,14); //K, I, M, O
 			}
 			APC2 # 4 Light ("RifleFiringLight") Bright
 			{
-				//A_FaceTarget (0,0,flags:FAF_MIDDLE);
-				
 				//Play at half the volume if the autocannon is playing its' firing sound. To emphasize its' volume.
 				If (Master && Master.IsActorPlayingSound (CHAN_WEAPON))
 					A_StartSound (AttackSound,CHAN_WEAPON,CHANF_OVERLAP,0.75,0.4);
@@ -576,9 +573,7 @@ Class MVP_APCMGTurret : MVP_BaseTurret
 				
 				Actor Proj = A_SpawnProjectile ("MVP_RifleBullet",8,flags:CMF_AIMDIRECTION,Pitch);
 				AddProjectileSpread (Proj,(0.4,-0.4),(0.55,-0.55));
-				Actor Casing; Bool B;
-				[B, Casing] = A_SpawnItemEx ("MVP_BulletCasing",-16,-3,8,FRandom(1,-1),FRandom(-6,-10),FRandom(6,10));
-				Casing.Scale.X = 0.125; Casing.Scale.Y = 0.104166;
+				MVP_SpawnCasingParticle ((-16,-3,8),(FRandom(1,-1),FRandom(-6,-10),FRandom(6,10)),(0.125,0.104166));
 				Frame = UpdateTurretElevation (11,9,13,15); //L, J, N, P
 			}
 			APC2 # 1

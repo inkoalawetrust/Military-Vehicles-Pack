@@ -243,6 +243,7 @@ Class MVP_Flame : KAI_MixinActor
 	}
 }
 
+//TODO: Make this into a visual thinker.
 Class MVP_Spark : Actor
 {
 	Default
@@ -511,11 +512,14 @@ Class MVP_GroundDust : VisualThinker
 		If (Moves)
 		{
 			Pos = Level.Vec3Offset (Pos,Vel);
-			Float SecZ = CurSector.NextLowestFloorAt (Pos.X,Pos.Y,Pos.Z,FFCF_3DRESTRICT,StepHeight);
-			If (Abs(SecZ - Prev.Z) >= StepHeight) //Move too high up or down, revert.
-				Pos = Prev;
-			Else
-				Pos.Z = SecZ; //Stay on the floor.
+			If (CurSector)
+			{
+				Float SecZ = CurSector.NextLowestFloorAt (Pos.X,Pos.Y,Pos.Z,FFCF_3DRESTRICT,StepHeight);
+				If (Abs(SecZ - Prev.Z) >= StepHeight) //Move too high up or down, revert.
+					Pos = Prev;
+				Else
+					Pos.Z = SecZ; //Stay on the floor.
+			}
 		}
 		
 		Scale *= Grow;

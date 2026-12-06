@@ -595,11 +595,7 @@ Class MVP_Quadcopter : MVP_BaseFlyer
 		AddProjectileSpread (Proj,(0.3,-0.3),(0.6,-0.6));
 		FireDelay = 35*Random (2,4);
 		If (!(Self Is "MVP_GyrojetQuadcopter"))
-		{
-			Bool B; Actor Casing;
-			[B, Casing] = A_SpawnItemEx ("MVP_BulletCasing",0,0,0,FRandom(2,-2),FRandom(2,8),FRandom(2,6));
-			Casing.Scale.X = 0.1; Casing.Scale.Y = 0.083333; 
-		}
+			MVP_SpawnCasingParticle ((0,0,0),(FRandom(2,-2),FRandom(2,8),FRandom(2,6)),(0.1,0.083333));
 	}
 	
 	//Speak with other quadcopters.

@@ -222,7 +222,7 @@ Class MVP_BMPTTurret : MVP_MBTTurret
 				A_StartSound (AttackSound,CHAN_WEAPON,CHANF_OVERLAP,1.0,0.3);
 				Actor Proj = A_SpawnProjectile ("MVP_LargeRifleBullet",12,-8,flags:CMF_AIMDIRECTION,Pitch); //pew pew
 				AddProjectileSpread (Proj,(0.8,-0.8),(1.0,-1.0));
-				A_SpawnItemEx ("MVP_BulletCasing",-32,32,8,FRandom(2,-2),FRandom(8,14),FRandom(6,12));
+				MVP_SpawnCasingParticle ((-32,32,8),(FRandom(2,-2),FRandom(8,14),FRandom(6,12)));
 				Frame = UpdateBMPTElevation (7,1,4); //H, B, E
 			}
 			MBT1 # 3 Light ("50CalFiringLight") Bright //Left shot
@@ -230,7 +230,7 @@ Class MVP_BMPTTurret : MVP_MBTTurret
 				A_StartSound (AttackSound,CHAN_WEAPON,CHANF_OVERLAP,1.0,0.3);
 				Actor Proj = A_SpawnProjectile ("MVP_LargeRifleBullet",12,8,flags:CMF_AIMDIRECTION,Pitch); //pew pew
 				AddProjectileSpread (Proj,(0.8,-0.8),(1.0,-1.0));
-				A_SpawnItemEx ("MVP_BulletCasing",-32,-32,8,FRandom(2,-2),FRandom(-8,-14),FRandom(6,12));
+				MVP_SpawnCasingParticle ((-32,-32,8),(FRandom(2,-2),FRandom(-8,-14),FRandom(6,12)));
 				Frame = UpdateBMPTElevation (8,2,5); //I, C, F
 			}
 			MBT1 # 1
