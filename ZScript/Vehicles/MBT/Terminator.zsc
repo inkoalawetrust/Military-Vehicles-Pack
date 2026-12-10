@@ -1,4 +1,4 @@
-//IDEA: Make more special handling than a dumb NPC search for FSVs and MBTs? Such as groups they can be put together in.
+//TODO: Make more special handling than a dumb NPC search for FSVs and MBTs using NPC groups bruh.
 
 Class MVP_BMPT : MVP_MBT
 {

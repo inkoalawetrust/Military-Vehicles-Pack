@@ -336,7 +336,7 @@ Class MVP_KamikazeDrone : MVP_BaseFlyer
 		A_StopSound (CHAN_BODY);
 		bInFloat = False; //Not currently flying, but we ARE a flyer, so KAI mods and mods in general should know. Even if it means that it can't cross float blocking lines when landed.
 		bNoGravity = bFloatBob = False;
-		If (KAIHandler) KAIHandler.RemoveFromProjectileList (Self, True);
+		If (KAIHandler) KAIHandler.RemoveFromProjectileList (Self);
 	}
 	
 	Void StartFlight()

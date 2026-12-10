@@ -1,4 +1,5 @@
 //Shitty fallback NPC that they spawn instead if the Smart Marines aren't loaded.
+//TODO: Make sure that the vehicle group behavior works like with the smart marines. Like the crap marines following the vehicle when idle.
 Class MVP_CrapMarine : KAI_Humanoid
 {
 	Default

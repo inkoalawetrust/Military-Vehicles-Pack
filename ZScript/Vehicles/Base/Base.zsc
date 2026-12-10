@@ -3,7 +3,10 @@
 The first fix I tried was immediately warping the turret to its vehicle. Which somehow turns the turrets into the vehicle they are attached on in the
 first tick. Which is literally worse than the turrets spawning on the ground.*/
 
-//TODO: Replace a bunch of the shitty actor VFX with visualthinkers instead.
+//TODO:
+//Replace a bunch of the shitty actor VFX with visualthinkers instead.
+//Make prop variants for at least some of the drones, including an extra sprite of the Strider in a prone "packaged" position.
+// If I do that, make it a position the Strider can be set to spawn in or even go back to lol. Like the loitering drones' landing feature.
 
 //IDEA:
 //Maybe give the APCs' 2 big turrets 16 rotations instead of 8. Due to the combat traverse code ? The main concern here is file size.
