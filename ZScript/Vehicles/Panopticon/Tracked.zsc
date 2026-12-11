@@ -773,6 +773,14 @@ Class MVP_BigGunDrone : MVP_GunDrone
 		Return True;
 	}
 	
+	Override Void SpawnVehicleTurret()
+	{
+		Super.SpawnVehicleTurret();
+		
+		If (User_NoRockets && MVP_BigGunDroneTurret(Turret))
+			MVP_BigGunDroneTurret(Turret).NoRockets = True;
+	}
+	
 	Void MVP_BigGunDroneChase()
 	{
 		KAI_Chase_PreChecks();
@@ -1046,6 +1054,7 @@ Class MVP_BigGunDrone : MVP_GunDrone
 	Int OuttaSightTime; //How long has the target been out of sight while behind cover?
 	
 	Bool User_NoCover;
+	Bool User_NoRockets;
 	
 	States
 	{
@@ -1329,7 +1338,7 @@ Class MVP_BigGunDroneTurret : MVP_GunDroneTurret
 		Double Dist;
 		Double RocketDist = (MVP_BigGunDrone(Master) && MVP_BigGunDrone(Master).InCover) ? 8192 : 6144;
 		//Check if we should fire rockets. As long as it's not too far for the rockets or the LOF for them is bad.
-		If (Target && (Dist = Distance3D (Target)) <= RocketDist && RocketDelay <= 0 && KAI_TurretCheckLOF (Target,100,GetDefaultByType("MVP_70mmRocket").ExplosionRadius,(0,16,16),TLOF_OnlyAhead,"MVP_70mmRocket"))
+		If (!NoRockets && Target && (Dist = Distance3D (Target)) <= RocketDist && RocketDelay <= 0 && KAI_TurretCheckLOF (Target,100,GetDefaultByType("MVP_70mmRocket").ExplosionRadius,(0,16,16),TLOF_OnlyAhead,"MVP_70mmRocket"))
 		{
 			Int Chance = AttackByQuantity (Target,GetDefaultByType("MVP_70mmRocket").ExplosionRadius,countorigin:True);
 			Chance += Random (0,32);
@@ -1436,6 +1445,7 @@ Class MVP_BigGunDroneTurret : MVP_GunDroneTurret
 	
 	Vector3 FireOfs;
 	Int RocketDelay;
+	Bool NoRockets;
 	
 	States
 	{

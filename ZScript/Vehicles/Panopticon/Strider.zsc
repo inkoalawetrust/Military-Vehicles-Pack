@@ -202,7 +202,7 @@ Class MVP_Strider : MVP_Humanoid
 		
 		//BUG: Presumably somewhere in the parkour code, something returns NaN and makes striders go to NaN sometimes.
 		//HACK: So in the meantime, hopefully this bandaid which will definitely not be a permanent temporary fix will help.
-		If (KAI_Math.IsEmptyVector3 (Pos) && !(KAI_Math.IsEmptyVector3 (Prev) || Prev = (0,0,0)))
+		If (KAI_Math.IsEmptyVector3 (Pos) && !(KAI_Math.IsEmptyVector3 (Prev) || Prev == (0,0,0)))
 			SetOrigin (Prev,False); //Bugged out, go to the Prev pos, only works if interpolation is enabled.
 		
 		If (FireDelay >= 1)
@@ -330,7 +330,7 @@ Class MVP_Strider : MVP_Humanoid
 			SetStateLabel ("Jump.Loop.Down");
 		
 		//Run fall impact code.
-		//HACK: Yes this is a copy from KAI_BaseVehicle because it's like, the only feature 
+		//HACK: Yes this is a copy from KAI_BaseVehicle because it's like, the only feature - UPDATE: (11/12/2026) what did I even mean to type next here lmao.
 		If (Vel.Z ~== 0 && LastTickFallVel && LastTickFallVel >= STRIDER_FALLTHRESHOLD && !IsDead)
 		{
 			//Get victims under the vehicle.
