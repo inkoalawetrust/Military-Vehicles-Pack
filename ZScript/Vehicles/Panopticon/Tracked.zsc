@@ -1,3 +1,5 @@
+//MAYDO: Make drones with User_NoRockets use their rocketless sprites. Too much work though, plus someone might just want to use it as a behavior switch I guess.
+
 Class MVP_GunDrone : MVP_BaseVehicle
 {
 	Default

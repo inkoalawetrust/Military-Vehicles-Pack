@@ -5,7 +5,10 @@ excludeactor, MVP_APCAutocannon
 excludeactor, MVP_APCMGTurret
 excludeactor, MVP_DiCokkaTurret
 excludeactor, MVP_MBTTurret
+excludeactor, MVP_MBTRWS
+excludeactor, MVP_MBTRWSMinigun
 excludeactor, MVP_SPAAGTurret
 excludeactor, MVP_SPAAGRadar
+excludeactor, MVP_BMPTTurret
 excludeactor, MVP_GunDroneTurret
 excludeactor, MVP_BigGunDroneTurret
