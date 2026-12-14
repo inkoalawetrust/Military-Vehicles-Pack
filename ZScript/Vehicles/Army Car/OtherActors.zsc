@@ -261,6 +261,19 @@ Class MVP_ArmyCarProp : MVP_BaseProp
 		TurretOffsets = (0,0,1.25);
 		Super.PostBeginPlay();
 		If (User_SupplyAmount <= 0) User_SupplyAmount = 5;
+		
+		If (!User_NoHeadlights)
+		{
+			Let Lights = KAI_HeadlightSystem(AddBehavior ('KAI_HeadlightSystem'));
+			If (Lights)
+			{
+				Lights.TurnHeadlightsOn();
+				Lights.AddHeadlight ((64,28,8),Lights.HSF_CARDINALS|Lights.HSF_SPRITEROT);
+				Lights.AddHeadlight ((64,-28,8),Lights.HSF_CARDINALS|Lights.HSF_SPRITEROT);
+				Lights.AddHeadlight ((64,28,8),Lights.HSF_CARDINALS|Lights.HSF_SPRITEROT|Lights.HSF_BACKLIGHT,(255,0,0),32,(40,80));
+				Lights.AddHeadlight ((64,-28,8),Lights.HSF_CARDINALS|Lights.HSF_SPRITEROT|Lights.HSF_BACKLIGHT,(255,0,0),32,(40,80));
+			}
+		}
 	}
 	
 	Override String GetObituary (Actor Victim, Actor Inflictor, Name MOD, Bool PlayerAttack)
@@ -284,14 +297,6 @@ Class MVP_ArmyCarProp : MVP_BaseProp
 	}
 	
 	Mixin MVP_ArmyCar_Smoke;
-	
-	Override Void SpawnHeadlights ()
-	{
-		Headlights.Push(SpawnVehicleHeadlight(Self,(64,28,8)));
-		Headlights.Push(SpawnVehicleHeadlight(Self,(64,-28,8)));
-		Headlights.Push(SpawnVehicleHeadlight(Self,(40,28,8),VHSF_BACKLIGHT,(255,0,0),32,(40,80)));
-		Headlights.Push(SpawnVehicleHeadlight(Self,(40,-28,8),VHSF_BACKLIGHT,(255,0,0),32,(40,80)));
-	}
 	
 	/*Supply system:
 	This is the copy of the supply system for the prop version of the army car, the original can be found in /ZScript/Vehicles/Army Car/ArmyCar.zsc,

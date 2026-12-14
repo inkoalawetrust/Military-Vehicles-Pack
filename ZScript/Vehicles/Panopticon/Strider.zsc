@@ -18,6 +18,8 @@
 //Think of some extra behaviors and such when in an MVP_DroneSwarm or groups in general.
 //Make strider able to strafe fire rockets :>
 
+//TODO: Add headlights to the Strider?
+
 /*PLAYTEST: Maybe test a bit how Striders handle patrol routes, like do they sprint to a distant spot, then slow down once they reach it?
 If yes, it might be best to not just make them not do that, but also maybe making it customizable if you want them to walk or sprint on patrol routes.*/
 

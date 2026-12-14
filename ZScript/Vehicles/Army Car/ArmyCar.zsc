@@ -35,6 +35,18 @@ Class MVP_ArmyCar : MVP_BaseVehicle
 		
 		MissileState = FindState ("DeployMarines"); //Car uses a custom ranged attack state, these states are set so that internal flags like AvoidMelee work properly.
 		AttackStates.Push (FindState("DeployMarines",True));
+		
+		If (!User_NoHeadlights)
+		{
+			Let Lights = KAI_HeadlightSystem(AddBehavior ('KAI_HeadlightSystem'));
+			If (Lights)
+			{
+				Lights.AddHeadlight ((64,28,8),Lights.HSF_CARDINALS|Lights.HSF_SPRITEROT);
+				Lights.AddHeadlight ((64,-28,8),Lights.HSF_CARDINALS|Lights.HSF_SPRITEROT);
+				Lights.AddHeadlight ((64,28,8),Lights.HSF_CARDINALS|Lights.HSF_SPRITEROT|Lights.HSF_BACKLIGHT,(255,0,0),32,(40,80));
+				Lights.AddHeadlight ((64,-28,8),Lights.HSF_CARDINALS|Lights.HSF_SPRITEROT|Lights.HSF_BACKLIGHT,(255,0,0),32,(40,80));
+			}
+		}
 	}
 	
 	Override Void Tick()
@@ -76,14 +88,6 @@ Class MVP_ArmyCar : MVP_BaseVehicle
 		User_PainRay = False; //No more painray.
 		If (DeadTurret) DeadTurret.AutomapOffsets = (0,0); //No more automap offsets, we fell off + ratio.
 		If (!CanAttack()) ThreatLevel = THREAT_NONE; //Check if the car has no attacks left to lower the threat level.
-	}
-	
-	Override Void SpawnHeadlights ()
-	{
-		Headlights.Push(SpawnVehicleHeadlight(Self,(64,28,8)));
-		Headlights.Push(SpawnVehicleHeadlight(Self,(64,-28,8)));
-		Headlights.Push(SpawnVehicleHeadlight(Self,(40,28,8),VHSF_BACKLIGHT,(255,0,0),32,(40,80)));
-		Headlights.Push(SpawnVehicleHeadlight(Self,(40,-28,8),VHSF_BACKLIGHT,(255,0,0),32,(40,80)));
 	}
 	
 	Override Void UserVariableDefaults()

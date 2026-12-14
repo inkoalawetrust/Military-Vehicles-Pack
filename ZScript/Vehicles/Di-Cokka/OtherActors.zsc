@@ -203,7 +203,6 @@ Class MVP_DiCokkaWreck : MVP_DiCokkaProp
 		Super.PostBeginPlay();
 	}
 	
-	Override Void SpawnHeadlights(){}
 	States
 	{
 		Spawn:

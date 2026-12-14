@@ -60,6 +60,7 @@ Class MVP_BaseVehicle : KAI_BaseVehicle
 		DamageFactor "RifleBullet", 0.8;
 		DamageFactor "SmallRifleBullet", 0.6;
 		+DoShadowBlock;
+		+AddLightLevel; //Useful for the headlight system.
 	}
 	
 	Override Void UserVariableDefaults ()
@@ -161,6 +162,7 @@ Class MVP_BaseTurret : KAI_BaseTurret
 		DamageFactor "Grenade", 0.9;
 		DamageFactor "MarineRifle", 0.75;
 		+DoShadowBlock;
+		//+AddLightLevel; //Useful for the headlight system.
 	}
 	Mixin MVP_DamageSmokeHandling;
 	Override Void UserVariableDefaults ()
@@ -170,6 +172,8 @@ Class MVP_BaseTurret : KAI_BaseTurret
 	}
 }
 
+/*MAYDO: Fix regression where you can no longer turn User_NoHeadlights on and off to control prop headlights.
+Probably by spawning the headlight system regardless, and doing an If/Else check to constantly turn them on or off.*/
 Class MVP_BaseProp : KAI_BaseProp
 {
 	Default
@@ -203,6 +207,7 @@ Class MVP_BaseProp : KAI_BaseProp
 		//Vehicle damage factors
 		DamageFactor "Autocannon", 0.8;
 		DamageFactor "RifleBullet", 0.8;
+		+AddLightLevel; //Useful for the headlight system.
 	}
 	Mixin MVP_DamageSmokeHandling;
 }
@@ -247,6 +252,7 @@ Class MVP_BaseTurretProp : KAI_BaseTurretProp
 		DamageFactor "MarineGrenade", 0.9;
 		DamageFactor "Grenade", 0.9;
 		DamageFactor "MarineRifle", 0.75;
+		//+AddLightLevel; //Useful for the headlight system.
 	}
 	Mixin MVP_DamageSmokeHandling;
 }

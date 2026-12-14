@@ -399,6 +399,7 @@ Mixin Class MVP_SharedFunctions
 	{
 		Super.Die (Source, Inflictor, DmgFlags, MeansOfDeath);
 		CorpseTarget = Null;
+		ClearBehaviors('KAI_HeadlightSystem'); //MVP vehicles don't resurrect, so just remove the headlight system or any derivatives.
 	}
 	
 	Override Bool IsActorHostile (Actor Other)
@@ -544,7 +545,6 @@ Mixin Class MVP_SharedFunctions
 	{
 		RetreatRange = User_RetreatDistance;
 		SearchTime = User_ChaseTime;
-		bNoHeadlights = User_NoHeadlights;
 	}
 	
 	Enum FindCorpseFlags

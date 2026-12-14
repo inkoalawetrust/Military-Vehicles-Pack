@@ -63,6 +63,19 @@ Class MVP_APC : MVP_BaseVehicle
 		AttackStates.Push (FindState("DeployMarines",True));
 		AttackStates.Push (FindState("SpawnLoop",True));
 		AttackStates.Push (FindState("EndDeploy",True));
+		
+		If (!User_NoHeadlights)
+		{
+			//NOTE: The APC doesn't have 16 angle sprites. But HSF_16ANGLES is a good middle ground between smooth turning and super jarring 8-angle turing.
+			Let Lights = KAI_HeadlightSystem(AddBehavior ('KAI_HeadlightSystem'));
+			If (Lights)
+			{
+				Lights.AddHeadlight ((112,20,16),Lights.HSF_CARDINALS|Lights.HSF_SPRITEROT|Lights.HSF_16ANGLES,intensity:384);
+				Lights.AddHeadlight ((112,-20,16),Lights.HSF_CARDINALS|Lights.HSF_SPRITEROT|Lights.HSF_16ANGLES,intensity:384);
+				Lights.AddHeadlight ((128,32,12),Lights.HSF_CARDINALS|Lights.HSF_SPRITEROT|Lights.HSF_BACKLIGHT|Lights.HSF_16ANGLES,(255,0,0),48,(40,80));
+				Lights.AddHeadlight ((128,-32,12),Lights.HSF_CARDINALS|Lights.HSF_SPRITEROT|Lights.HSF_BACKLIGHT|Lights.HSF_16ANGLES,(255,0,0),48,(40,80));
+			}
+		}
 	}
 	
 	Mixin MVP_APC_Smoke;
@@ -110,14 +123,6 @@ Class MVP_APC : MVP_BaseVehicle
 	{
 		Super.OnTurretDeath(DeadTurret, Removed);
 		UpdateThreatLevel();
-	}
-	
-	Override Void SpawnHeadlights ()
-	{
-		Headlights.Push (SpawnVehicleHeadlight (Self,(112,20,16),intensity:384));
-		Headlights.Push (SpawnVehicleHeadlight (Self,(112,-20,16),intensity:384));
-		Headlights.Push (SpawnVehicleHeadlight (Self,(128,32,12),VHSF_BACKLIGHT,(255,0,0),48,(40,80)));
-		Headlights.Push (SpawnVehicleHeadlight (Self,(128,-32,12),VHSF_BACKLIGHT,(255,0,0),48,(40,80)));
 	}
 	
 	Override Void UserVariableDefaults()

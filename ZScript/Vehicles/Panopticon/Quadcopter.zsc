@@ -13,7 +13,6 @@ Class MVP_Quadcopter : MVP_BaseFlyer
 		KAI_Actor.FlightDeceleration 0.25;
 		KAI_Actor.FlightWrongDirFactor 2.5;
 		MVP_BaseVehicle.SmokeDelay 8;
-		KAI_BaseVehicle.HeadlightLevel 88;
 		KAI_Actor.Inaccuracy (32,32,32);
 		KAI_Actor.InaccuracyFrequency 0.6;
 		KAI_Actor.ActorFollowDist 192;
@@ -78,6 +77,12 @@ Class MVP_Quadcopter : MVP_BaseFlyer
 		LandParams.AngleLimit = TurnHorz;
 		LandParams.DetourFactor = DetourFactor;
 		AttackStates.Push (FindState("Missile.Ground",True));
+		Let Light = KAI_HeadlightSystem(AddBehavior ('KAI_HeadlightSystem'));
+		If (Light)
+		{
+			Light.MinLightLevel = 88; //Higher (lower?) standards.
+			Light.AddHeadlight ((16,0,0),Light.HSF_SPRITEROT,(255,0,0),128,(15,80));
+		}
 	}
 	
 	Override Void UserVariableDefaults()
@@ -85,11 +90,6 @@ Class MVP_Quadcopter : MVP_BaseFlyer
 		If (User_ChaseTime == 0) User_ChaseTime = 35*30;
 		If (User_RetreatDistance == 0) User_RetreatDistance = 384;
 		If (User_DodgeRange == 0) User_DodgeRange = 384;
-	}
-	
-	Override Void SpawnHeadlights()
-	{
-		Headlights.Push (SpawnVehicleHeadlight (Self,(16,0,0),VHSF_SPRITEROT,(255,0,0),128,(15,80)));
 	}
 	
 	Override Bool CanAttack()

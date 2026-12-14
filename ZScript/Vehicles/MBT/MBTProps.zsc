@@ -80,14 +80,6 @@ Class MVP_MBTProp : MVP_BaseProp
 			VehicleTurret = "MVP_MBTTurretProp"; //Fallback
 	}
 	
-	Override Void SpawnHeadlights ()
-	{
-		Headlights.Push (SpawnVehicleHeadlight (Self,(64,48,32),VHSF_SPRITEROT|VHSF_CARDINALS|VHSF_16ANGLES,lightcolor:(255,195,165),512,spotlightangles:(25,50)));
-		Headlights.Push (SpawnVehicleHeadlight (Self,(64,-48,32),VHSF_SPRITEROT|VHSF_CARDINALS|VHSF_16ANGLES,lightcolor:(255,195,165),512,spotlightangles:(25,50)));
-		Headlights.Push (SpawnVehicleHeadlight (Self,(128,56,32),VHSF_SPRITEROT|VHSF_BACKLIGHT|VHSF_CARDINALS|VHSF_16ANGLES,lightcolor:(255,150,0),64,spotlightangles:(45,90)));
-		Headlights.Push (SpawnVehicleHeadlight (Self,(128,-56,32),VHSF_SPRITEROT|VHSF_BACKLIGHT|VHSF_CARDINALS|VHSF_16ANGLES,lightcolor:(255,150,0),64,spotlightangles:(45,90)));
-	}
-	
 	Override Void Die (Actor Source, Actor Inflictor, Int DmgFlags, Name MeansOfDeath)
 	{
 		If (DeathLight) DeathLight.Destroy();
@@ -140,6 +132,19 @@ Class MVP_MBTProp : MVP_BaseProp
 			{
 				A_SetTranslation ('');
 				If (Turret) Turret.A_SetTranslation ('');
+			}
+		}
+		
+		If (!User_NoHeadlights)
+		{
+			Let Lights = KAI_HeadlightSystem(AddBehavior ('KAI_HeadlightSystem'));
+			If (Lights)
+			{
+				Lights.TurnHeadlightsOn();
+				Lights.AddHeadlight ((64,48,32),Lights.HSF_CARDINALS|Lights.HSF_SPRITEROT|Lights.HSF_16ANGLES,lightcolor:(255,195,165),768,spotlightangles:(25,50));
+				Lights.AddHeadlight ((64,-48,32),Lights.HSF_CARDINALS|Lights.HSF_SPRITEROT|Lights.HSF_16ANGLES,lightcolor:(255,195,165),768,spotlightangles:(25,50));
+				Lights.AddHeadlight ((128,56,32),Lights.HSF_CARDINALS|Lights.HSF_SPRITEROT|Lights.HSF_BACKLIGHT|Lights.HSF_16ANGLES,(255,150,0),64,spotlightangles:(45,90));
+				Lights.AddHeadlight ((128,-56,32),Lights.HSF_CARDINALS|Lights.HSF_SPRITEROT|Lights.HSF_BACKLIGHT|Lights.HSF_16ANGLES,(255,150,0),64,spotlightangles:(45,90));
 			}
 		}
 	}
@@ -355,8 +360,6 @@ Class MVP_MBTWreck : MVP_MBTProp
 		Turret.Angle = User_TurretAngle;
 		Turret.Pitch = (User_TurretPitch != -1) ? Pitch+User_TurretPitch : Pitch+Random (45,-90);
 	}
-	
-	Override Void SpawnHeadlights(){}
 	
 	Override Void PostBeginPlay ()
 	{

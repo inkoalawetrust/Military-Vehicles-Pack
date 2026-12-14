@@ -527,12 +527,6 @@ Mixin Class MVP_DiCokkaSharedVirtuals
 	Double FireParticleFrequency; //How often fire particles spawn.
 	Bool IceDeath; //Because the DeathType variable in AActor doesn't work for some reason ?
 	
-	Override Void SpawnHeadlights ()
-	{
-		Headlights.Push (SpawnVehicleHeadlight (Self,(32,32,24),spotlightangles:(20,30)));
-		Headlights.Push (SpawnVehicleHeadlight (Self,(32,-32,24),spotlightangles:(20,30)));
-	}
-	
 	//Visible damage was added after the Di-Cokka was made. So it's kinda like having a cartoony and less cartoony damage indicator now lol.
 	Override Bool SpawnDamageSmoke()
 	{
@@ -595,8 +589,19 @@ Mixin Class MVP_DiCokkaSharedVirtuals
 				If (Turret) Turret.A_SetTranslation ('');
 			}
 		}
+		
+		If (!User_NoHeadlights)
+		{
+			Let Lights = KAI_HeadlightSystem(AddBehavior ('KAI_HeadlightSystem'));
+			If (Lights)
+			{
+				Lights.AddHeadlight ((32,32,24),Lights.HSF_CARDINALS|Lights.HSF_SPRITEROT,spotlightangles:(20,30));
+				Lights.AddHeadlight ((32,-32,24),Lights.HSF_CARDINALS|Lights.HSF_SPRITEROT,spotlightangles:(20,30));
+				If (Self Is "MVP_DiCokkaProp") Lights.TurnHeadlightsOn();
+			}
+		}
 	}
-	
+
 	Override Void Die (Actor Source, Actor Inflictor, Int DmgFlags, Name MeansOfDeath)
 	{
 		Super.Die (Source, Inflictor, DmgFlags, MeansOfDeath);

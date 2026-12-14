@@ -79,14 +79,18 @@ Class MVP_ArmyTruck : MVP_BaseVehicle
 		AttackStates.Push (FindState("Charge",True));
 		AttackStates.Push (FindState("ChargeLoop",True));
 		AttackStates.Push (FindState("Brake",True)); //Does it count ? I'm going with yes.
-	}
-	
-	Override Void SpawnHeadlights ()
-	{
-		Headlights.Push(SpawnVehicleHeadlight(Self,(128,28,8),intensity:384));
-		Headlights.Push(SpawnVehicleHeadlight(Self,(128,-28,8),intensity:384));
-		Headlights.Push(SpawnVehicleHeadlight(Self,(128,28,8),VHSF_BACKLIGHT,(255,0,0),32,(40,80)));
-		Headlights.Push(SpawnVehicleHeadlight(Self,(128,-28,8),VHSF_BACKLIGHT,(255,0,0),32,(40,80)));
+		
+		If (!User_NoHeadlights)
+		{
+			Let Lights = KAI_HeadlightSystem(AddBehavior ('KAI_HeadlightSystem'));
+			If (Lights)
+			{
+				Lights.AddHeadlight ((128,28,8),Lights.HSF_CARDINALS|Lights.HSF_SPRITEROT|Lights.HSF_16ANGLES,intensity:384);
+				Lights.AddHeadlight ((128,-28,8),Lights.HSF_CARDINALS|Lights.HSF_SPRITEROT|Lights.HSF_16ANGLES,intensity:384);
+				Lights.AddHeadlight ((128,56,32),Lights.HSF_CARDINALS|Lights.HSF_SPRITEROT|Lights.HSF_BACKLIGHT|Lights.HSF_16ANGLES,(255,150,0),32,(40,80));
+				Lights.AddHeadlight ((128,-56,32),Lights.HSF_CARDINALS|Lights.HSF_SPRITEROT|Lights.HSF_BACKLIGHT|Lights.HSF_16ANGLES,(255,150,0),32,(40,80));
+			}
+		}
 	}
 	
 	Override String GetObituary (Actor Victim, Actor Inflictor, Name MOD, Bool PlayerAttack)
