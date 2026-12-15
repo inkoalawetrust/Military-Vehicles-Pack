@@ -34,7 +34,7 @@ SFX/MSExplosion2 "Sounds/Vehicles/Di-Cokka/MSExplosion2.ogg"
 SFX/BigExplosion "Sounds/SFX/BigExplosion.ogg"
 SFX/Explosion "Sounds/SFX/Explosion.ogg" //Maybe get more explosion sounds, and turn SFX/Explosion into a random sound ?
 SFX/LiquidExplosion "Sounds/SFX/WaterBoom.ogg"
-SFX/LiquidExplosion2 "Sounds/SFX/AltWaterBoom.ogg"
+SFX/AltLiquidExplosion "Sounds/SFX/AltWaterBoom.ogg"
 SFX/WaterImpact1 "Sounds/SFX/MGImpactWater1.ogg"
 SFX/WaterImpact2 "Sounds/SFX/MGImpactWater2.ogg"
 SFX/WaterImpact3 "Sounds/SFX/MGImpactWater3.ogg"
@@ -126,7 +126,7 @@ $Limit Weapon/LaserMedium 0
 MVPMarine/Death1 DSPLDETH
 MVPMarine/Death2 DSPDIEHI
 MVPMarine/XDeath DSSLOP
-Marine/Pain		 DSPLPAIN
+MVPMarine/Pain	 DSPLPAIN
 $Random MVPMarine/Death
 {
 	MVPMarine/Death1

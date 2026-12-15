@@ -202,11 +202,6 @@ Class MVP_Strider : MVP_Humanoid
 		
 		If (IsFrozen()) Return;
 		
-		//BUG: Presumably somewhere in the parkour code, something returns NaN and makes striders go to NaN sometimes.
-		//HACK: So in the meantime, hopefully this bandaid which will definitely not be a permanent temporary fix will help.
-		If (KAI_Math.IsEmptyVector3 (Pos) && !(KAI_Math.IsEmptyVector3 (Prev) || Prev == (0,0,0)))
-			SetOrigin (Prev,False); //Bugged out, go to the Prev pos, only works if interpolation is enabled.
-		
 		If (FireDelay >= 1)
 			FireDelay--;
 		
@@ -1493,8 +1488,11 @@ Class MVP_Strider : MVP_Humanoid
 	
 	Bool MVP_StriderJump (Vector3 Where, Double Velocity = 0, JFlags Flags = 0, Bool IgnoreDist = False, Actor Enemy = Null)
 	{
-		//Too far or crammed to jump.
-		If (GetZAt(flags:GZF_CEILING)-(Pos.Z+Height) < Height/2 || 
+		//Invalid coordinate.
+		If (KAI_Math.IsEmptyVector3 (Where) ||
+		//Too crammed to jump.
+		GetZAt(flags:GZF_CEILING)-(Pos.Z+Height) < Height/2 || 
+		//Too far to jump horizontally or vertically.
 		!IgnoreDist && (Level.Vec2Diff (Pos.XY,Where.XY).Length() > MVP_GetStriderVal(STRIDER_JUMPRANGE,(Flags & SJUMP_DODGE)) || Where.Z > Pos.Z+MVP_GetStriderVal(STRIDER_JUMPHEIGHT,(Flags & SJUMP_DODGE)))) 
 			Return False;
 		

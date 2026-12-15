@@ -834,6 +834,8 @@ Class MVP_MBTSPAAGTurretProp : MVP_MBTTurretProp
 		KAI_BaseVehicle.VehicleTurret "MVP_SPAAGRadarProp";
 		Tag "M6-SPAAG Turret (Prop)";
 		Mass 20000;
+		KAI_BaseTurret.MaximumPitch -90;
+		KAI_BaseTurret.MinimumPitch 10;
 		//Deflection
 		KAI_Actor.DeflectionChance 240;
 		KAI_Actor.DeflectDamageFactor 0.75;
@@ -879,7 +881,7 @@ Class MVP_MBTSPAAGTurretProp : MVP_MBTTurretProp
 				If (!Lowered)
 					Frame = UpdateSPAAGElevation (15,3,19,9,12); //P, D, G, J, M
 				Else
-					Frame = 0; //A
+					Frame = FRAME_A; //A
 			}
 			Loop;
 		Death:

@@ -20,13 +20,13 @@ Class MVP_APCMachineGun : MVP_BaseTurret
 		KAI_BaseTurret.CombatPitchTurnRate 30;
 		KAI_Actor.Inaccuracy (4,4,4);
 		KAI_Actor.ThreatLevel THREAT_DANGEROUS;
+		MissileChanceMult 0.5;
 		Tag "Machine Gun Turret";
 		Obituary "%o was gunned down by a machine gun turret";
 		DamageFactor "Autocannon", 0.8;
 		DamageFactor "Shrapnel", 0.5;
 		AttackSound "Vehicle/APC/MGFire";
 		KAI_BaseTurret.TurnSound "Vehicle/APC/TurretTurn";
-		+MissileMore;
 	}
 	
 	Const DualMGAttackHeight = 12;
@@ -269,6 +269,7 @@ Class MVP_APCAutocannon : MVP_APCMachineGun
 		Obituary "%o was blown up by an autocannon";
 		AttackSound "Vehicle/APC/AutocannonFire";
 		AutomapOffsets (0,143);
+		MissileChanceMult 0.125;
 		KAI_BaseVehicle.VehicleTurret "MVP_APCMGTurret";
 		KAI_BaseTurret.MaximumPitch -50;
 		KAI_BaseTurret.MinimumPitch 20;
@@ -276,7 +277,6 @@ Class MVP_APCAutocannon : MVP_APCMachineGun
 		KAI_BaseTurret.FastAttackSpeed 200;
 		KAI_Actor.Inaccuracy (2,2,2);
 		//KAI_BaseTurret.TurnSoundRadius 4;
-		+MissileEvenMore;
 	}
 	
 	Bool FocusFire; //Turned on by the APC, then passed over to the small MG on the autocannon.
@@ -484,6 +484,7 @@ Class MVP_APCMGTurret : MVP_BaseTurret
 		MaxTargetRange 6144; //Reduced range compared to most attacks.
 		FriendlySeeBlocks 48; //Reduced sight range too.
 		AutomapOffsets (0,182);
+		MissileChanceMult 0.1;
 		KAI_BaseTurret.MaximumPitch -50; //Doesn't elevate quite as high as the other APC turrets.
 		KAI_BaseTurret.MinimumPitch 20;
 		KAI_BaseTurret.AttackSpeed 200;
@@ -501,8 +502,6 @@ Class MVP_APCMGTurret : MVP_BaseTurret
 		DamageFactor "ExplosiveImpact", 0.825;
 		DamageFactor "Explosion", 0.825;
 		DamageFactor "HitScan", 0.9;
-		+MissileMore;
-		+MissileEvenMore;
 	}
 	
 	Bool FocusFire; //Makes the MG not actively avoid sharing the same target as the turret, even if the shared target isn't a powerful enemy.

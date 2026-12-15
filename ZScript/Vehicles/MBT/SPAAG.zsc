@@ -68,7 +68,7 @@ Class MVP_SPAAGTurret : MVP_MBTTurret
 		Mass 20000;
 		AttackSound "Vehicle/APC/AutocannonFire";
 		Obituary "%o got a North Korean execution";
-		KAI_BaseTurret.MaximumPitch -80;
+		KAI_BaseTurret.MaximumPitch -90;
 		KAI_BaseTurret.MinimumPitch 10;
 		KAI_BaseTurret.AttackSpeed 180;
 		KAI_BaseTurret.FastAttackSpeed 200;

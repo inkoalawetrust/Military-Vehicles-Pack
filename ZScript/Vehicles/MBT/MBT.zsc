@@ -903,6 +903,7 @@ Class MVP_MBTTurret : MVP_BaseTurret
 		Tag "M6V3-EX Turret";
 		Obituary "%o was blown up by a tank turret";
 		AutomapOffsets (0,114);
+		MissileChanceMult 0.05;
 		KAI_BaseTurret.MaximumPitch -20;
 		KAI_BaseTurret.MinimumPitch 10;
 		KAI_BaseTurret.TurnSoundRadius 0.5;
@@ -918,8 +919,6 @@ Class MVP_MBTTurret : MVP_BaseTurret
 		KAI_Actor.ThreatLevel THREAT_VERYDANGEROUS;
 		+KAI_BaseTurret.TransferDamage;
 		+KAI_BaseTurret.TurnSoundNoStop;
-		+MissileMore;
-		+MissileEvenMore;
 		
 		//"Armor"
 		DamageFactor 0.6; //Generic damage factor.
@@ -1986,6 +1985,7 @@ Class MVP_MBTRWS : MVP_BaseTurret
 		Mass 50;
 		FriendlySeeBlocks 64;
 		MaxTargetRange 8192;
+		MissileChanceMult 0.1;
 		KAI_BaseTurret.MaximumPitch -35;
 		KAI_BaseTurret.MinimumPitch 15;
 		KAI_BaseTurret.TurnSoundRadius 1.5;
@@ -2004,8 +2004,6 @@ Class MVP_MBTRWS : MVP_BaseTurret
 		DamageFactor "ExplosiveImpact", 0.825;
 		DamageFactor "Explosion", 0.825;
 		DamageFactor "HitScan", 0.9;
-		+MissileMore;
-		+MissileEvenMore;
 	}
 	
 	Int UpdateRWSElevation (Int FaceDown, Int FaceStraight, Int FaceUp, Int FaceUp2)

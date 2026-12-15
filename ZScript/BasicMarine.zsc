@@ -21,6 +21,7 @@ Class MVP_CrapMarine : KAI_Humanoid
 		MaxDropOffHeight 64;
 		MaxTargetRange 8192;
 		MinMissileChance 100;
+		MissileChanceMult 0.1;
 		Tag "MVP Marine NPC";
 		Species "Military";
 		Decal "BulletChip";
@@ -37,8 +38,6 @@ Class MVP_CrapMarine : KAI_Humanoid
 		KAI_Actor.ActorFollowDist 128;
 		Monster;
 		+JumpDown;
-		+MissileMore;
-		+MissileEvenMore;
 		+Telestomp;
 		+NoInfightSpecies;
 		+FloorClip;
