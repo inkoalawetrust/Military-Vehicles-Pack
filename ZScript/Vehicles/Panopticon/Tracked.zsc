@@ -855,7 +855,7 @@ Class MVP_BigGunDrone : MVP_GunDrone
 				//Speed += 2;
 				KAI_MoveTowards (CoverPos,DroneMove.DetourFactor/2,DroneMove.AngleLimit); //No zigzag.
 				//Speed -= 2;
-				KAI_DebugPointDelay.KAI_TempPointSpawn(coverpos,8);
+				//KAI_DebugPointDelay.KAI_TempPointSpawn(coverpos,8);
 				NewPosStepCount++;
 				Return;
 			}
@@ -876,7 +876,7 @@ Class MVP_BigGunDrone : MVP_GunDrone
 				}
 			}
 		}
-		Else If (!User_NoCover && Turret)
+		Else If (!User_NoCover && Turret && !IsInanimateObject (Turret.Target))
 		{
 			//Find nearby cover.
 			Double TurOfs = MVP_BigGunDroneTurret(Turret) ? MVP_BigGunDroneTurret(Turret).FireOfs.Z : 0;

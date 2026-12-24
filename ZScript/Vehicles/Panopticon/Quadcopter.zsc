@@ -1023,7 +1023,7 @@ Mixin Class MVP_DroneFunctions
 		//Actually find projectiles.
 		ForEach (Proj : KAIHandler.ProjectileList)
 		{
-			If (!Proj || Proj == LastDodged) Continue;
+			If (!Proj || Proj == LastDodged || Proj Is "MVP_KamikazeDrone" && !IsActorHostile (Proj)) Continue;
 			
 			Bool DodgeAllyProjectiles;
 			
