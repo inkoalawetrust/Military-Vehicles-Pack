@@ -454,7 +454,7 @@ Class MVP_GunDroneTurret : MVP_BaseTurret
 		//+AvoidMelee; //We already do this.
 		+LookAllAround;
 		//+MVP_BaseVehicle.Drone;
-		+KAI_BaseTurret.DontStayAround;
+		+MVP_BaseTurret.DontStayAround;
 		+KAI_BaseTurret.TransferDamage;
 		+NoRadiusDmg;
 		KAI_Actor.ThreatLevel THREAT_NORMAL;
@@ -1192,7 +1192,7 @@ Class MVP_BigGunDroneTurret : MVP_GunDroneTurret
 		RipLevelMin 3;
 		+LookAllAround;
 		//+MVP_BaseVehicle.Drone;
-		+KAI_BaseTurret.DontStayAround;
+		+MVP_BaseTurret.DontStayAround;
 		+KAI_BaseTurret.TransferDamage;
 		+NoRadiusDmg;
 		KAI_Actor.ThreatLevel THREAT_DANGEROUS;

@@ -40,7 +40,7 @@ Class MVP_APCMachineGun : MVP_BaseTurret
 		If (Target && !CheckFOV (Target,90/2)) Return False; //KLUDGE: We need to do the null check here, because as of GZDoom 4.10, it's not done internally. Crashing the game.
 		If (IsOverPitchLimits (Target,DualMGAttackHeight,Target.Height/2) != ELEVATION_INBOUNDS) Return False;
 		
-		If (Target != Self && KAI_CheckMissileRange(Target) && !IsDead (Target) && IsActorHostile (Target) && KAI_TurretCheckLOF (Target,0,0,(0,-8,12),0,"MVP_LargeRifleBullet"))
+		If (Target != Self && KAI_CheckMissileRange(Target) && !IsDead (Target) && IsActorHostile (Target) && MVP_TurretLOF (Target,0,0,(0,-8,12),0,"MVP_LargeRifleBullet"))
 		{
 			If (!NoStateJump) SetStateLabel ("Fire");
 			Return True;
@@ -157,7 +157,7 @@ Class MVP_APCMachineGun : MVP_BaseTurret
 				If (Random2[pr_monsterrefire]() < 48 &&
 				//If the target is too high or low to shoot.
 				((Target && IsOverPitchLimits (Target,12,Target.Height/2) != ELEVATION_INBOUNDS) ||
-				!KAI_TurretCheckLOF (Target,0,0,(0,-8,12),0,"MVP_LargeRifleBullet")))
+				!MVP_TurretLOF (Target,0,0,(0,-8,12),0,"MVP_LargeRifleBullet")))
 				{
 					A_ClearTarget();
 					Return ResolveState ("See");
@@ -306,7 +306,7 @@ Class MVP_APCAutocannon : MVP_APCMachineGun
 		If (Target && !CheckFOV (Target,90/2)) Return False; //KLUDGE: We need to do the null check here, because as of GZDoom 4.10, it's not done internally. Crashing the game.
 		If (IsOverPitchLimits (Target,12,Target.Height/2) != ELEVATION_INBOUNDS) Return False;
 		
-		If (Target != Self && KAI_CheckMissileRange(Target) && !IsDead (Target) && IsActorHostile (Target) && KAI_TurretCheckLOF (Target,400,128,(0,0,12)))
+		If (Target != Self && KAI_CheckMissileRange(Target) && !IsDead (Target) && IsActorHostile (Target) && MVP_TurretLOF (Target,400,128,(0,0,12)))
 		{
 			If (!NoStateJump)
 			{
@@ -376,7 +376,7 @@ Class MVP_APCAutocannon : MVP_APCMachineGun
 				
 				If (Random2[pr_monsterrefire]() < 20 &&
 				((Target && IsOverPitchLimits (Target,12,Target.Height/2) != ELEVATION_INBOUNDS) ||
-				!KAI_TurretCheckLOF (Target,400,128,(0,0,12))))
+				!MVP_TurretLOF (Target,400,128,(0,0,12))))
 				{
 					A_ClearTarget();
 					Return ResolveState ("See");
@@ -521,7 +521,7 @@ Class MVP_APCMGTurret : MVP_BaseTurret
 		If (Target && !CheckFOV (Target,90/2)) Return False; //KLUDGE: We need to do the null check here, because as of GZDoom 4.10, it's not done internally. Crashing the game.
 		If (IsOverPitchLimits (Target,8,Target.Height/2) != ELEVATION_INBOUNDS) Return False;
 		
-		If (Target != Self && KAI_CheckMissileRange(Target) && !IsDead (Target) && IsActorHostile (Target) && KAI_TurretCheckLOF (Target,150,0,(0,0,8)))
+		If (Target != Self && KAI_CheckMissileRange(Target) && !IsDead (Target) && IsActorHostile (Target) && MVP_TurretLOF (Target,150,0,(0,0,8)))
 		{
 			If (!NoStateJump)
 			{
@@ -596,7 +596,7 @@ Class MVP_APCMGTurret : MVP_BaseTurret
 				
 				If (Random2[pr_monsterrefire]() < 128 &&
 				((Target && IsOverPitchLimits (Target,8,Target.Height/2) != ELEVATION_INBOUNDS) ||
-				!KAI_TurretCheckLOF (Target,150,0,(0,0,8))))
+				!MVP_TurretLOF (Target,150,0,(0,0,8))))
 				{
 					A_ClearTarget();
 					Return ResolveState ("See");

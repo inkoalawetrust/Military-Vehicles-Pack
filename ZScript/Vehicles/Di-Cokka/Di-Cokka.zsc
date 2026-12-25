@@ -98,7 +98,7 @@ Class MVP_DiCokka : MVP_BaseVehicle
 		If (Health <= SpawnHealth()/2.5) Return False; //Don't stop if health is low. No need to check the turret, since it transfers its' damage.
 		//Don't stop if your or your turrets' target is more dangerous than you.
 		If (AssessThreatLevel (Target) > Self.ThreatLevel || Turret && AssessThreatLevel (Turret.Target) > Self.ThreatLevel) Return False;
-		If (Turret && !Turret.bDontStayAround && MVP_BaseVehicle.StayStillAndShoot (CheckSightFrom))
+		If (Turret && Turret Is "MVP_BaseTurret" && !MVP_BaseTurret(Turret).bDontStayAround && MVP_BaseVehicle.StayStillAndShoot (CheckSightFrom))
 		{
 			A_StopSound (CHAN_MOVING);
 			A_StartSound("Vehicle/Di-Cokka/Idle",CHAN_IDLING,CHANF_LOOPING,0.4,0.8);
@@ -246,7 +246,7 @@ Class MVP_DiCokkaTurret : MVP_BaseTurret
 		KAI_BaseTurret.AttackSpeed 25;
 		KAI_BaseTurret.FastAttackSpeed 30;
 		+KAI_BaseTurret.TransferDamage;
-		+KAI_BaseTurret.DontStayAround;
+		+MVP_BaseTurret.DontStayAround;
 		
 		+NoRadiusDmg; //Prevents TransferDamage from doubling the explosion damage received by the tank.
 		//Copied from the hull.
@@ -303,7 +303,7 @@ Class MVP_DiCokkaTurret : MVP_BaseTurret
 		Else
 			MissileChanceMult = Default.MissileChanceMult;
 		
-		If (!RefireDelay && Target != Self && KAI_CheckMissileRange(Target) && !IsDead (Target) && IsActorHostile (Target) && KAI_TurretCheckLOF (Target,200,128,(0,0,14),TLOF_DoStayAround))
+		If (!RefireDelay && Target != Self && KAI_CheckMissileRange(Target) && !IsDead (Target) && IsActorHostile (Target) && MVP_TurretLOF (Target,200,128,(0,0,14)))
 		{
 			If (!NoStateJump)
 			{
@@ -395,7 +395,7 @@ Class MVP_DiCokkaTurret : MVP_BaseTurret
 	Int A_DiCokkaFireDelay()
 	{
 		//If the target isn't in the line of fire anymore, then try finding a new target.
-		If (!KAI_TurretCheckLOF (Target,200,128,(0,0,14),TLOF_DoStayAround|TLOF_FaceOther))
+		If (!MVP_TurretLOF (Target,200,128,(0,0,14),TLOF_FaceOther))
 		{
 			Actor AltTarget = PickDifferentTarget (Target,(WarningZone ? WarningZone : Target),512);
 			If (AltTarget)

@@ -245,7 +245,7 @@ Class MVP_BMPTTurret : MVP_MBTTurret
 				If (Random2[pr_monsterrefire]() < 48 &&
 				//If the target is too high or low to shoot.
 				((Target && IsOverPitchLimits (Target,12,Target.Height/2) != ELEVATION_INBOUNDS) ||
-				!KAI_TurretCheckLOF (Target,0,0,(0,-8,12),0,"MVP_LargeRifleBullet")))
+				!MVP_TurretLOF (Target,0,0,(0,-8,12),0,"MVP_LargeRifleBullet")))
 				{
 					A_ClearTarget();
 					Return ResolveState ("See");

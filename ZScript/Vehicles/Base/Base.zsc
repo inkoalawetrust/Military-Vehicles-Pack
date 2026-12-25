@@ -75,7 +75,7 @@ Class MVP_BaseVehicle : KAI_BaseVehicle
 	Virtual Bool StayStillAndShoot (Actor CheckSightFrom)
 	{
 		If (StayStillDelay) Return False; //Too soon
-		If (Turret && Turret.bDontStayAround) Return False; //Turret told you to not stop.
+		If (Turret && MVP_BaseTurret(Turret) && MVP_BaseTurret(Turret).bDontStayAround) Return False; //Turret told you to not stop.
 		If (Turret && Turret.ElevationState != Turret.ELEVATION_INBOUNDS) Return False; //The turrets' target is too high up or low down to shoot.
 		If (IsPatrolling (Self) && bChaseGoal) Return False; //Don't stop if patrolling and "Don't Chase Goal" is on.
 		
@@ -116,7 +116,7 @@ Class MVP_BaseVehicle : KAI_BaseVehicle
 			}
 			#### # 4 //If an enemy has gotten too close, the turret can't attack, or enough time has passed, then stop standing around.
 			{
-				If (ChaseTimer <= 0 || FindNearestEnemy (RetreatRange/1.4) || Turret && (!Turret.CanAttack() || Turret.bDontStayAround))
+				If (ChaseTimer <= 0 || FindNearestEnemy (RetreatRange/1.4) || Turret && (!Turret.CanAttack() || Turret Is "MVP_BaseTurret" && MVP_BaseTurret(Turret).bDontStayAround))
 				{
 					ChaseTimer = 0;
 					Return ResolveState ("See");
@@ -218,6 +218,9 @@ Class MVP_BaseTurret : KAI_BaseTurret
 		+DoShadowBlock;
 		+AddLightLevel; //Used for the headlight system.
 	}
+	Private Int MVPTurretFlags;
+	FlagDef DontStayAround : MVPTurretFlags, 0; //Used to make the turret not make the vehicle stop to sit around and let the turret shoot, even if the latter has a target.
+	
 	Mixin MVP_DamageSmokeHandling;
 	Override Void UserVariableDefaults ()
 	{

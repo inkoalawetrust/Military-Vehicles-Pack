@@ -10,6 +10,15 @@ Extend Class MVP_BaseTurret
 	Mixin MVP_SharedFunctions;
 	Mixin MVP_SharedNonVehicleFunctions;
 	Mixin MVP_MarineFunctions;
+	
+	//HACK: Fucking dogshit wrapper. Listen I'm fucking sleepy. I'm not in the mood to be re-enacting the creation of KAI in reverse by backporting my stupid old code back in here.
+	Bool MVP_TurretLOF (Actor Other = Null, Int PropHealthThreshold = 400, Double SplashRadius = 0, Vector3 CheckOffsets = (0,0,32), Int Flags = 0, Class<Actor> ProjCls = Null)
+	{
+		Bool LOFRes = KAI_CheckLOF (Other,PropHealthThreshold,SplashRadius,CheckOffsets,Flags,ProjCls);
+		If (LOFRes) bDontStayAround = False;
+		Else bDontStayAround = True;
+		Return LOFRes;
+	}
 }
 
 Extend Class MVP_BaseProp

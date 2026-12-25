@@ -270,7 +270,7 @@ Class MVP_MBT : MVP_BaseVehicle
 	Override Bool StayStillAndShoot (Actor CheckSightFrom)
 	{
 		If (StayStillDelay) Return False; //Too soon
-		If (Turret && Turret.bDontStayAround) Return False; //Turret told you to not stop.
+		If (Turret && Turret Is "MVP_BaseTurret" && MVP_BaseTurret(Turret).bDontStayAround) Return False; //Turret told you to not stop.
 		//If (Turret && Turret.ElevationState != Turret.ELEVATION_INBOUNDS) Return False; //The turrets' target is too high up or low down to shoot.
 		//If (IsPatrolling (Self) && bChaseGoal) Return False; //Don't stop if patrolling and "Don't Chase Goal" is on.
 		//Let's see if we should do some smoke. Only if the delay is 0 though.
@@ -1121,7 +1121,7 @@ Class MVP_MBTTurret : MVP_BaseTurret
 		{
 			MaxTargetRange = 8192; //Lower the range for the coaxial.
 			CoaxialShots = Random (1,2)*10;
-			If (Distance3DSquared (Target) < MaxTargetRange*MaxTargetRange && KAI_TurretCheckLOF (Target,150,0,(0,-10,20)))
+			If (Distance3DSquared (Target) < MaxTargetRange*MaxTargetRange && MVP_TurretLOF (Target,150,0,(0,-10,20)))
 				If (!NoStateJump) SetStateLabel ("Fire.Coaxial");
 			MaxTargetRange = Default.MaxTargetRange;
 			Return True;
@@ -1493,7 +1493,7 @@ Class MVP_MBTTurret : MVP_BaseTurret
 		Bool FastDistantBoi = (Target.Speed >= 25 && Distance3DSquared(Target) > 8192*8192); //Same, but for less fast enemies, that are still very far.
 		Bool Is3ZipcodesAway = (Distance3DSquared(Target) > 14000*14000); //Even the smallest movement would cause a shell to miss.
 		If ((Random (0,255) < 64 || FastBoi || FastDistantBoi || Is3ZipcodesAway) && (Threat > THREAT_MILD || AttackByQuantity (Target, 512) >= 200-AOEChance)
-		&& KAI_TurretCheckLOF (Target,0,512,(0,0,LOFHeight)))
+		&& MVP_TurretLOF (Target,0,512,(0,0,LOFHeight)))
 		{
 			TurretAttackSpeed = GetDefaultByType("MVP_ATGM").Speed; FastTurretAttackSpeed = GetDefaultByType("MVP_ATGM").FastSpeed;
 			SayVoiceLine (VOICE_NONE,KAIHandler.GetNPCVoice(Voice),"LoadATGM",1.0,0.7);
@@ -1501,7 +1501,7 @@ Class MVP_MBTTurret : MVP_BaseTurret
 		}
 		
 		//If your enemy isn't ridiculously weak, or there's enough enemies around it to justify it, then fire the HEAT shell.
-		If ((Threat > THREAT_NORMAL || AttackByQuantity (Target, 512) >= 250-AOEChance || Random(0,255) < 6) && KAI_TurretCheckLOF (Target,0,512,(0,0,LOFHeight),TLOF_OnlyAhead))
+		If ((Threat > THREAT_NORMAL || AttackByQuantity (Target, 512) >= 250-AOEChance || Random(0,255) < 6) && MVP_TurretLOF (Target,0,512,(0,0,LOFHeight),TLOF_OnlyAhead))
 		{
 			//Small chance to fire a missile instead of a HEAT shell.
 			If (Random (0,255) < 6)
@@ -1518,7 +1518,7 @@ Class MVP_MBTTurret : MVP_BaseTurret
 		Else
 		{
 			MaxTargetRange = 8192; //Lower the range for the coaxial.
-			If (KAI_CheckMissileRange(Target,CMR_INVERTDIST) && KAI_TurretCheckLOF (Target,150,0,(0,-10,20)))
+			If (KAI_CheckMissileRange(Target,CMR_INVERTDIST) && MVP_TurretLOF (Target,150,0,(0,-10,20)))
 			{
 				TurretAttackSpeed = GetDefaultByType("MVP_RifleBullet").Speed; FastTurretAttackSpeed = GetDefaultByType("MVP_RifleBullet").FastSpeed;
 				CoaxialShots = Random (2,4)*10;
@@ -1836,7 +1836,7 @@ Class MVP_MBTTurret : MVP_BaseTurret
 				//Recycled logic from the APCs' small autocannon MG, since the coaxial gun is the same thing, but part of the tank turret itself.
 				If (Random2[pr_monsterrefire]() < 128 &&
 				((Target && IsOverPitchLimits (Target,8,Target.Height/2) != ELEVATION_INBOUNDS) ||
-				!KAI_TurretCheckLOF (Target,150,0,(0,-10,20))))
+				!MVP_TurretLOF (Target,150,0,(0,-10,20))))
 				{
 					//A_ClearTarget();
 					Return ResolveState ("ExitCoaxial");
@@ -2032,7 +2032,7 @@ Class MVP_MBTRWS : MVP_BaseTurret
 		If (Target && !CheckFOV (Target,90/2)) Return False; //KLUDGE: We need to do the null check here, because as of GZDoom 4.10, it's not done internally. Crashing the game.
 		If (IsOverPitchLimits (Target,RWSAttackHeight,Target.Height/2) != ELEVATION_INBOUNDS) Return False;
 		
-		If (Target != Self && KAI_CheckMissileRange(Target) && !IsDead (Target) && IsActorHostile (Target) && KAI_TurretCheckLOF (Target,0,0,(0,-8,12),0,"MVP_LargeRifleBullet"))
+		If (Target != Self && KAI_CheckMissileRange(Target) && !IsDead (Target) && IsActorHostile (Target) && MVP_TurretLOF (Target,0,0,(0,-8,12),0,"MVP_LargeRifleBullet"))
 		{
 			If (!NoStateJump) SetStateLabel ("Fire");
 			Return True;
@@ -2171,7 +2171,7 @@ Class MVP_MBTRWS : MVP_BaseTurret
 				If (Random2[pr_monsterrefire]() < 48 &&
 				//If the target is too high or low to shoot.
 				((Target && IsOverPitchLimits (Target,12,Target.Height/2) != ELEVATION_INBOUNDS) ||
-				!KAI_TurretCheckLOF (Target,0,0,(0,-8,12),0,"MVP_LargeRifleBullet")))
+				!MVP_TurretLOF (Target,0,0,(0,-8,12),0,"MVP_LargeRifleBullet")))
 				{
 					A_ClearTarget();
 					Return ResolveState ("See");
@@ -2254,7 +2254,7 @@ Class MVP_MBTRWSMinigun : MVP_MBTRWS
 		If (Target && !CheckFOV (Target,90/2)) Return False;
 		If (IsOverPitchLimits (Target,8,Target.Height/2) != ELEVATION_INBOUNDS) Return False;
 		
-		If (Target != Self && KAI_CheckMissileRange(Target) && !IsDead (Target) && IsActorHostile (Target) && KAI_TurretCheckLOF (Target,150,0,(0,0,8)))
+		If (Target != Self && KAI_CheckMissileRange(Target) && !IsDead (Target) && IsActorHostile (Target) && MVP_TurretLOF (Target,150,0,(0,0,8)))
 		{
 			If (!NoStateJump)
 			{
@@ -2343,7 +2343,7 @@ Class MVP_MBTRWSMinigun : MVP_MBTRWS
 				
 				If (Random2[pr_monsterrefire]() < 128 &&
 				((Target && IsOverPitchLimits (Target,12,Target.Height/2) != ELEVATION_INBOUNDS) || Target && Distance3DSquared (Target) > MaxTargetRange*MaxTargetRange||
-				!KAI_TurretCheckLOF (Target,150,0,(0,0,8))))
+				!MVP_TurretLOF (Target,150,0,(0,0,8))))
 				{
 					Actor Prev = Target;
 					A_ClearTarget();

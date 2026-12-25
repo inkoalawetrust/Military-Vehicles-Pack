@@ -144,7 +144,7 @@ Class MVP_SPAAGTurret : MVP_MBTTurret
 				Target = New;
 		}
 		
-		If (KAI_TurretCheckLOF (Target,400,128,(0,0,12)))
+		If (MVP_TurretLOF (Target,400,128,(0,0,12)))
 		{
 			If (!NoStateJump)
 				SetStateLabel ("Fire");
@@ -319,7 +319,7 @@ Class MVP_SPAAGTurret : MVP_MBTTurret
 				
 				If (Random2[pr_monsterrefire]() < 20 &&
 				((Target && IsOverPitchLimits (Target,12,Target.Height/2) != ELEVATION_INBOUNDS) ||
-				!KAI_TurretCheckLOF (Target,400,128,(0,0,12))))
+				!MVP_TurretLOF (Target,400,128,(0,0,12))))
 				{
 					A_ClearTarget();
 					Return ResolveState ("See");
