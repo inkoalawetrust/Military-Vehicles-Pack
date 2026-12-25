@@ -596,6 +596,7 @@ Class MVP_MBT : MVP_BaseVehicle
 					RetreatRange = RealRange;
 				
 				KAI_LandVehicleChase (flags:LVC_USERETREATSTATE|LVC_PLAYERSASTHREATS|LVC_MAKEFRIENDSIDLE|(DoZigZag ? LVC_ZIGZAGGING : 0),turnradius:TankAngleLimit,FollowDist);
+				ShouldStayStillAndShoot ();
 				RetreatRange = RealRange;
 				If (User_CrushMode != CRUSH_NONE) KAI_CrushCorpses();
 				Return State (Null);

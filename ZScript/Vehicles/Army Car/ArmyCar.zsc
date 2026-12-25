@@ -123,7 +123,7 @@ Class MVP_ArmyCar : MVP_BaseVehicle
 		If (AssessThreatLevel (Target, False) > Self.ThreatLevel || AssessThreatLevel (Turret.Target, False) > Self.ThreatLevel) Return False;
 		
 		//And at last, run the standard KAI vehicle checks.
-		If (KAI_BaseVehicle.StayStillAndShoot(CheckSightFrom))
+		If (MVP_BaseVehicle.StayStillAndShoot(CheckSightFrom))
 		{
 			A_StopSound (CHAN_MOVING);
 			A_StartSound("Vehicle/ArmyCar/Idle",CHAN_IDLING,CHANF_LOOPING,attenuation:0.8);
@@ -264,6 +264,7 @@ Class MVP_ArmyCar : MVP_BaseVehicle
 				Params.RunRad = 384;
 				
 				KAI_LandVehicleChase(chaseflags:CHF_DONTIDLE,moveparams:Params);
+				ShouldStayStillAndShoot();
 				
 				Return State (Null);
 			}

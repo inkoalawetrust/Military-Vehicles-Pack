@@ -188,7 +188,7 @@ Class MVP_APC : MVP_BaseVehicle
 			//Don't stop if your turret is too weak.
 			If (Turret.Health >= Turret.SpawnHealth()/4)
 			{
-				If (KAI_BaseVehicle.StayStillAndShoot (CheckSightFrom)) //Run basic checks.
+				If (MVP_BaseVehicle.StayStillAndShoot (CheckSightFrom)) //Run basic checks.
 				{
 					A_StopSound (CHAN_MOVING);
 					A_StartSound("Vehicle/APC/Idle",CHAN_IDLING,CHANF_LOOPING,attenuation:0.6);
@@ -288,6 +288,7 @@ Class MVP_APC : MVP_BaseVehicle
 				Params.RunRad = 384;
 				
 				KAI_LandVehicleChase ("Spawn",LVC_ATTACKWHENSCARED,turnradius:8,FollowDist,Params);
+				ShouldStayStillAndShoot();
 				
 				If (User_CrushMode != CRUSH_NONE) KAI_CrushCorpses();
 			}

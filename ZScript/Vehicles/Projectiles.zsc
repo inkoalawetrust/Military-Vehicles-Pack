@@ -1,4 +1,6 @@
 //Generic projectiles used by multiple vehicles.
+/*TODO: Besides the ATGM, make a more generic missile, probably like the AGM-114. Give the model a rotating laser "eye".
+And for the missile add an optional variable that allows a laser effect to be fired at its target, using VT particles.*/
 /*BUG: URGENT: OH FUCK, ALL THE EXPLODEY SHIT BREAKS WITH UDMF THRUSTERS. THE THRUSTERS AREN'T EXPOSED TO ZSCRIPT AT ALL BUT HOPEFULLY I SHOULD STILL BE ABLE TO FIX THIS.
 It seems to be a problem if the UDMF thruster has EVERYTHING enabled, all locations and types. Something like "only projectiles in air" works fine.*/
 

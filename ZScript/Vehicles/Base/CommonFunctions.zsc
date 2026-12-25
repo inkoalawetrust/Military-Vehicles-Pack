@@ -70,6 +70,7 @@ Mixin Class MVP_UniversalFunctions
 	}
 }
 
+//TODO: Make this a behavior.
 Mixin Class MVP_DamageSmokeHandling
 {
 	Int DamageSmokeDelay;
@@ -83,6 +84,7 @@ Mixin Class MVP_DamageSmokeHandling
 		Return True;
 	}
 	
+	Int StayStillDelay; //How long before the vehicle can stand still to attack again. HACK: Horrendous hack because we can't just do a Tick() override in the MVP vehicle definition.
 	Override Void Tick()
 	{
 		Super.Tick();
@@ -90,6 +92,9 @@ Mixin Class MVP_DamageSmokeHandling
 		
 		If (DamageSmokeDelay <= 0 || GetAge() % DamageSmokeDelay)
 			SpawnDamageSmoke();
+		
+		If (StayStillDelay)
+			StayStillDelay--;
 	}
 }
 
