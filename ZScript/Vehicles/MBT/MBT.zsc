@@ -663,19 +663,19 @@ Class MVP_MBT : MVP_BaseVehicle
 		StickAround:
 			#### # 0
 			{
-				ChaseTimer = 0;
+				StayStillDelay = 0;
 				A_StopSound (CHAN_MOVING);
 				A_StartSound (IdleSound,CHAN_IDLING,CHANF_LOOPING,attenuation:0.5);
-				ChaseTimer = Random (5,10)*GameTicRate;
+				StayStillDelay = Random (5,10)*GameTicRate;
 			}
 			#### # 1
 			{
-				If (!Turret.Target || !Turret.CheckSight (Turret.Target,SF_IGNOREWATERBOUNDARY) || (!EnterHullDownPosition (Height-16) || EnterHullDownPosition (Height+16,True))) ChaseTimer--;
-				Else ChaseTimer = Random (5,10)*GameTicRate;
-				//Console.Printf ("Hull down timer %d",ChaseTimer);
+				If (!Turret.Target || !Turret.CheckSight (Turret.Target,SF_IGNOREWATERBOUNDARY) || (!EnterHullDownPosition (Height-16) || EnterHullDownPosition (Height+16,True))) StayStillDelay--;
+				Else StayStillDelay = Random (5,10)*GameTicRate;
+				//Console.Printf ("Hull down timer %d",StayStillDelay);
 				//Get out if the turret can't aim, an overwhelming enough amount of enemies is nearby, the target has gotten way too close.
 				//Or the level changed, and the cover sucks now.
-				If (ChaseTimer < 0 || Turret.ElevationState != Turret.ELEVATION_INBOUNDS || AttackByQuantity (Self,512,True) > 120 || FindNearestEnemy (Radius+192))
+				If (StayStillDelay < 0 || Turret.ElevationState != Turret.ELEVATION_INBOUNDS || AttackByQuantity (Self,512,True) > 120 || FindNearestEnemy (Radius+192))
 				{
 					StayStillDelay = Random (3,6)*GameTicRate;;
 					Return FindState ("See");

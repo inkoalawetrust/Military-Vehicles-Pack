@@ -102,8 +102,8 @@ Class MVP_DiCokka : MVP_BaseVehicle
 		{
 			A_StopSound (CHAN_MOVING);
 			A_StartSound("Vehicle/Di-Cokka/Idle",CHAN_IDLING,CHANF_LOOPING,0.4,0.8);
-			ChaseTimer = Random (64,96);
-			StayStillDelay = ChaseTimer+(Random (4,10)*GameTicRate);
+			StayStillDelay = Random (64,96);
+			StayStillDelay = StayStillDelay+(Random (4,10)*GameTicRate);
 			SetStateLabel ("StickAround");
 			Return True;
 		}
@@ -400,8 +400,12 @@ Class MVP_DiCokkaTurret : MVP_BaseTurret
 			Actor AltTarget = PickDifferentTarget (Target,(WarningZone ? WarningZone : Target),512);
 			If (AltTarget)
 			{
-				ChaseTimer = 0; //Reset time since the target was last seen.
+				//Reset time since the target was last seen.
 				Target = AltTarget;
+				
+				Let ChaseTimer = KAI_TargetForgetTimer(FindBehavior ('KAI_TargetForgetTimer'));
+				If (ChaseTimer)
+					ChaseTimer.Reinitialize();
 			}
 		}
 		If (bNoCombatTraverse) A_FaceTarget (5,5,flags:FAF_MIDDLE);

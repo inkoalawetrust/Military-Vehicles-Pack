@@ -115,13 +115,13 @@ Class MVP_BaseVehicle : KAI_BaseVehicle
 			}
 			#### # 4 //If an enemy has gotten too close, the turret can't attack, or enough time has passed, then stop standing around.
 			{
-				If (ChaseTimer <= 0 || FindNearestEnemy (RetreatRange/1.4) || Turret && (!Turret.CanAttack() || Turret Is "MVP_BaseTurret" && MVP_BaseTurret(Turret).bDontStayAround))
+				If (StickAroundTimer <= 0 || FindNearestEnemy (RetreatRange/1.4) || Turret && (!Turret.CanAttack() || Turret Is "MVP_BaseTurret" && MVP_BaseTurret(Turret).bDontStayAround))
 				{
-					ChaseTimer = 0;
+					StickAroundTimer = 0;
 					Return ResolveState ("See");
 				}
 				
-				ChaseTimer--;
+				StickAroundTimer--;
 				Return State (Null);
 			}
 			Goto StickAround+1;

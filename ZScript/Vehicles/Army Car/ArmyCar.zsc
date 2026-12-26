@@ -127,8 +127,8 @@ Class MVP_ArmyCar : MVP_BaseVehicle
 		{
 			A_StopSound (CHAN_MOVING);
 			A_StartSound("Vehicle/ArmyCar/Idle",CHAN_IDLING,CHANF_LOOPING,attenuation:0.8);
-			ChaseTimer = Random (16,32);
-			StayStillDelay = ChaseTimer+(Random (2,4)*GameTicRate);
+			StickAroundTimer = Random (16,32);
+			StayStillDelay = StickAroundTimer+(Random (2,4)*GameTicRate);
 			SetStateLabel ("StickAround");
 			Return True;
 		}

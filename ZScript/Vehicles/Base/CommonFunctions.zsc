@@ -349,12 +349,13 @@ Mixin Class MVP_SharedFunctions
 	Double User_RetreatDistance; //The amount of distance the vehicle keeps from enemies.
 	Int User_ChaseTime; //How much time the vehicle spends looking for its out-of-sight target before giving up.
 	Bool User_NoHeadLights; //Vehicle doesn't use it's headlights, or if its' a prop, the headlights should be off.
-	KAI_NPCGroup VehicleGroup; //The vehicles' group, with it as the leader. Relevant for vehicles that drop marines, to make them follow it as the master.
-	Int DefaultOrder; //The default order mode.
 	
 	//Internal variables
 	Actor DeathWarnZone; //The warning zone attached to the vehicle after it died, if any. Used to warn Smart Marines if the vehicle wreck is burning.
 	Actor CorpseTarget; //The corpse that the vehicle is trying to crush.
+	KAI_NPCGroup VehicleGroup; //The vehicles' group, with it as the leader. Relevant for vehicles that drop marines, to make them follow it as the master.
+	Int DefaultOrder; //The default order mode.
+	Int StickAroundTimer; //How long the vehicle sticks around.
 	
 	//=====|Virtual functions|=====\\
 	Override Void PostBeginPlay()

@@ -332,6 +332,7 @@ Class MVP_ArmyTruck : MVP_BaseVehicle
 	Actor WarningZone; //Spawns the warning zone when the car is charging, to get marines out of the way.
 	Int TotalMassHit; //Adds up the mass of everything the truck has hit, causing it to stop ramming once this value has reached a certain threshold.
 	Bool CancelCharge; //Tells the code on the Charge state to cancel the ramming.
+	Int RamChaseTimer; //How long the truck can have no target mid-ram before looking for another one. NOTE: Hacky workaround for the chase timer being made into a behavior. Because this needs remaking one day anyway.
 	States
 	{
 		Spawn:
@@ -430,7 +431,7 @@ Class MVP_ArmyTruck : MVP_BaseVehicle
 				bSlidesOnWalls = True;
 				A_FaceTarget ();
 				VelFromAngle (14);
-				ChaseTimer = 0; //Just in case.
+				RamChaseTimer = 0; //Just in case.
 				Int HazLvl = HazardInfo.HAZARD_MEDIUM;
 				If (Vel.XY.Length() >= 10.0) //The truck is extra dangerous when moving fast due to doing even more damage.
 					HazLvl = HazardInfo.HAZARD_LARGE;
@@ -444,7 +445,7 @@ Class MVP_ArmyTruck : MVP_BaseVehicle
 				//You no longer have a target to ram, or it has died.
 				If (!Target || Target && IsDead (Target))
 				{
-					ChaseTimer = 0;
+					RamChaseTimer = 0;
 					A_ClearTarget();
 					LookForPlayers(False); //Look for a new target.
 				}
@@ -453,13 +454,13 @@ Class MVP_ArmyTruck : MVP_BaseVehicle
 				If (Target)
 				{
 					If (!CheckSight (Target))
-						ChaseTimer++;
+						RamChaseTimer++;
 					Else
-						ChaseTimer = 0;
+						RamChaseTimer = 0;
 					
-					If (ChaseTimer >= 35/3)
+					If (RamChaseTimer >= 35/3)
 					{
-						ChaseTimer = 0;
+						RamChaseTimer = 0;
 						A_ClearTarget();
 						LookForPlayers(False); //Look for a new target.
 					}

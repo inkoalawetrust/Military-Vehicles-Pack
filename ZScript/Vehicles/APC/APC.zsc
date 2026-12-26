@@ -192,8 +192,8 @@ Class MVP_APC : MVP_BaseVehicle
 				{
 					A_StopSound (CHAN_MOVING);
 					A_StartSound("Vehicle/APC/Idle",CHAN_IDLING,CHANF_LOOPING,attenuation:0.6);
-					ChaseTimer = Random (16,48);
-					StayStillDelay = ChaseTimer+(Random (2,4)*GameTicRate);
+					StickAroundTimer = Random (16,48);
+					StayStillDelay = StickAroundTimer+(Random (2,4)*GameTicRate);
 					SetStateLabel ("StickAround");
 					Return True;
 				}
