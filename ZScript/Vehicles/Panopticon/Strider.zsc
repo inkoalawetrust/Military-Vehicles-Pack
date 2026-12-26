@@ -107,6 +107,10 @@ Class MVP_Strider : MVP_Humanoid
 			ChaseTimer.Flags = ChaseTimer.FTF_STAYONFORGET;
 		}
 		
+		Let ImpactFX = KAI_GroundImpactBehavior(AddBehavior ('MVP_GroundImpactVFX'));
+		If (ImpactFX)
+			ImpactFX.SurfaceImpactThreshold = STRIDER_FALLTHRESHOLD;
+		
 		//FireDelay = Random (1,2)*GameTicRate;
 		
 		StriderMove.DetourFactor = 0.6;
@@ -170,6 +174,8 @@ Class MVP_Strider : MVP_Humanoid
 		}
 	}
 	
+	/*NOTE: This was here originally because the ground impact code was pasted from KAI_BaseVehicle. But now that that code is a behavior its
+	last-tick impact detection isn't as reliable because behaviors tick before actor physics runs. So we just keep this velocity tracker instead.*/
 	Protected Double LastTickFallVel;
 	
 	Override Void Tick()
@@ -304,71 +310,6 @@ Class MVP_Strider : MVP_Humanoid
 		
 		If (LastTickFallVel >= STRIDER_FALLTHRESHOLD*2 && !IsDead && !IsAttacking && !IsInState(Self,"Jump.Loop.Down"))
 			SetStateLabel ("Jump.Loop.Down");
-		
-		//Run fall impact code.
-		//HACK: Yes this is a copy from KAI_BaseVehicle because it's like, the only feature - UPDATE: (11/12/2026) what did I even mean to type next here lmao.
-		If (Vel.Z ~== 0 && LastTickFallVel && LastTickFallVel >= STRIDER_FALLTHRESHOLD && !IsDead)
-		{
-			//Get victims under the vehicle.
-			Array <Actor> IMFALLINGOVERHERE;
-			Vector3 RealPos = Pos;
-			SetOrigin (Pos.PlusZ(-LastTickFallVel),False); //Move down the vehicle as if it never stopped, to check for blocking actors in the way.
-			BlockThingsIterator Blockers = BlockThingsIterator.Create(Self);
-			While (Blockers.Next())
-			{
-				//Blocking actor found.
-				If (Blockers.Thing && Blockers.Thing != Self && IsCollidable(Blockers.Thing,Self) && CheckHitboxIntersection(Self,Blockers.Thing))
-					IMFALLINGOVERHERE.Push(Blockers.Thing);
-			}
-			SetOrigin (RealPos,False);
-			
-			//COPIED FROM THE MVP STOCK ONGROUNDIMPACT().
-			//No actors that we were stopped by, so we probably hit level geometry.
-			If (!IMFALLINGOVERHERE.Size())
-			{
-				Double Force = Mass * LastTickFallVel;
-				//Impact sound
-				A_StartSound ("Vehicle/Strider/Stomp",CHAN_AUTO,CHANF_OVERLAP,KAI_Math.LinearMap(Force,1000,2500,0.25,1.0),0.65);
-				//Impact quake
-				Double QuakeForce = KAI_Math.LinearMap(Force,50000,2500000,0.1,4.0);
-				Double QuakeRange = KAI_Math.LinearMap(Force,50000,2500000,256,1024);
-				Double QuakeThrust = KAI_Math.LinearMap(Force,50000,2500000,0.01,0.5);
-				A_QuakeEx (QuakeForce/4,QuakeForce/4,QuakeForce/1,50,QuakeRange,QuakeRange,"",QF_SCALEDOWN|QF_GROUNDONLY|QF_AFFECTACTORS|QF_SHAKEONLY,
-				rollintensity:QuakeForce,thrustmultiplier:QuakeThrust);
-				//Impact dust
-				Actor Duster = Spawn ("MVP_GroundDustSpawner",Pos);
-				//Pass parameters to spawner.
-				Duster.RadiusDamageFactor = 4;
-				Duster.ReactionTime = KAI_Math.LinearMap(Force,100,25000,1,256);
-				Duster.Threshold = Radius*1.55;
-				Duster.Scale *= 0.5;
-			}
-			//We hit some actors, crush them and lose some fall speed in exchange (Very realistic and sophisticated physics simulation).
-			Else
-			{
-				Double PostCrushVel = LastTickFallVel;
-				//Squish
-				Double VelReduction = KAI_Math.LinearMap (Mass,10,2500,10,0.25);
-				VelReduction = Clamp (VelReduction,0.25,INT.MAX);
-				ForEach (Bug : IMFALLINGOVERHERE)
-				{
-					If (Bug)
-					{
-						Double Force = Mass * PostCrushVel;
-						Int ImpactDamage = Force/25;
-						Bug.DamageMobj (Self,Self,ImpactDamage,'Crush');
-						PostCrushVel -= VelReduction*(Bug.Mass/100); //Reduce fall speed for every bug squashed before applying it back in.
-						PostCrushVel = Clamp (PostCrushVel,0,INT.MAX);
-						//Play impact sound on each victim based on impact velocity.
-						Bug.A_StartSound (Bug.bNoBlood ? "SFX/MetalHit" : "SFX/FleshHit",CHAN_AUTO,CHANF_OVERLAP,KAI_Math.LinearMap(Force,100,2500000,0.075,1.0),0.65);
-					}
-				}
-				
-				Vel.Z = -PostCrushVel;
-			}
-			
-			LastTickFallVel = 0;
-		}
 	}
 	
 	Override Vector3 GetAttackLocation()

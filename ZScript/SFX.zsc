@@ -447,6 +447,95 @@ Class MVP_ShockwaveRing : VisualThinker
 	}
 }
 
+Class MVP_GroundImpactVFX : KAI_GroundImpactBehavior
+{
+	Sound ImpactSound, ImpactSoundBIG;
+	
+	Override Void Initialize()
+	{
+		Super.Initialize();
+		
+		ImpactSound = "SFX/MetalHit";
+		ImpactSoundBIG = "SFX/MetalCrash";
+	}
+	
+	//IDEA: Liquid splashes.
+	Override Void OnGroundImpact (Double ImpactVel, Array<Actor> InTheWay)
+	{
+		Super.OnGroundImpact(ImpactVel,InTheWay);
+		ImpactVel = Abs(ImpactVel); //We need this to be a positive value.
+		//Get the total mass of the vehicle (if it is one) and all of its' turrets.
+		Int TotalMass = Owner.Mass;
+		If (Owner Is "KAI_BaseVehicle")
+		{
+			KAI_BaseVehicle Cur = KAI_BaseVehicle(Owner).Turret;
+			KAI_BaseVehicle Prev;
+			Int Safety;
+			Do
+			{
+				If (!Cur)
+					Break;
+				TotalMass += Cur.Mass;
+				Prev = Cur;
+				Cur = Cur.Turret;
+				
+				If (Safety++ >= 10000) //Bad news if I make a vehicle with 10000 turrets on it.
+					Break;
+			}
+			While (Cur && Prev != Cur);
+		}
+		
+		//No actors that we were stopped by, so we probably hit level geometry.
+		//MAYDO: Make this handle both crushing actors beneath the vehicle AND producing the ground impact effects once the ground is touched.
+		If (!InTheWay.Size())
+		{
+			Double Force = TotalMass * ImpactVel;
+			//Impact sound
+			If (TotalMass >= 100)
+				Owner.A_StartSound (ImpactSoundBIG,CHAN_AUTO,0,KAI_Math.LinearMap(Force,2500,2500000,0.075,1.0),0.65);
+			Else
+				Owner.A_StartSound (ImpactSound,CHAN_AUTO,volume:KAI_Math.LinearMap(Force,25,600,0.05,1));
+			//Impact quake
+			Double QuakeForce = KAI_Math.LinearMap(Force,50000,2500000,0.1,4.0);
+			Double QuakeRange = KAI_Math.LinearMap(Force,50000,2500000,256,1024);
+			Double QuakeThrust = KAI_Math.LinearMap(Force,50000,2500000,0.01,0.5);
+			Owner.A_QuakeEx (QuakeForce/4,QuakeForce/4,QuakeForce/1,50,QuakeRange,QuakeRange,flags:QF_SCALEDOWN|QF_GROUNDONLY|QF_AFFECTACTORS|QF_SHAKEONLY,
+			rollintensity:QuakeForce,thrustmultiplier:QuakeThrust);
+			//Impact dust
+			Double TheZ = Owner.CurSector.NextLowestFloorAt(Owner.Pos.X,Owner.Pos.Y,Owner.Pos.Z,FFCF_NOCEILING);
+			Actor Duster = Owner.Spawn ("MVP_GroundDustSpawner",/*Owner.Pos*/(Owner.Pos.XY,TheZ));
+			//Pass parameters to spawner.
+			Duster.RadiusDamageFactor = 0;
+			Duster.ReactionTime = KAI_Math.LinearMap(Force,100,2500000,1,256);
+			Duster.Threshold = Owner.Radius*1.55;
+			Duster.AutomapOffsets.X = 1.0f;
+			Duster.AutomapOffsets.Y = 1.05f;
+		}
+		//We hit some actors, crush them and lose some fall speed in exchange (Very realistic and sophisticated physics simulation).
+		Else
+		{
+			Double PostCrushVel = ImpactVel;
+			//Squish
+			Double VelReduction = KAI_Math.LinearMap (TotalMass,10,25000,10,0.25);
+			VelReduction = Clamp (VelReduction,0.25,INT.MAX);
+			ForEach (Bug : InTheWay)
+			{
+				If (!Bug)
+					Continue;
+				Double Force = TotalMass * PostCrushVel;
+				Int ImpactDamage = Force/300;
+				Bug.DamageMobj (Owner,Owner,ImpactDamage,'Crush');
+				PostCrushVel -= VelReduction*(Bug.Mass/100); //Reduce fall speed for every bug squashed before applying it back in.
+				PostCrushVel = Clamp (PostCrushVel,0,INT.MAX);
+				//Play impact sound on each victim based on impact velocity.
+				Bug.A_StartSound (Bug.bNoBlood ? "SFX/MetalHit" : "SFX/FleshHit",CHAN_AUTO,CHANF_OVERLAP,KAI_Math.LinearMap(Force,100,2500000,0.075,1.0),0.65);
+			}
+			
+			Owner.Vel.Z = -PostCrushVel;
+		}
+	}
+}
+
 //Spawns ground dust around an explosion.
 //MAYDO: Add handling for not spawning smoke behind points not visible to the spawner.
 Class MVP_GroundDustSpawner : Actor
@@ -457,6 +546,7 @@ Class MVP_GroundDustSpawner : Actor
 		ReactionTime 64; //How much smoke to spawn.
 		Threshold 256; //How far to spawn dust.
 		Scale 1.0; //Scale.X can increase or decrease the dust particle scale.
+		AutomapOffsets (1.0f,1.0f); //Multiplier for how much the dust grows tick by tick. From lower to upper random bound
 	}
 	Override Void PostBeginPlay ()
 	{
@@ -477,6 +567,7 @@ Class MVP_GroundDustSpawner : Actor
 				Dust.Destroy();
 			
 			Dust.Scale *= FRandom (0.6f,1.6f)*Scale.X;
+			MVP_GroundDust(Dust).Grow = FRandom (AutomapOffsets.X,AutomapOffsets.Y);
 			MVP_GroundDust(Dust).RollSpeed = 2*FRandom (0.75,1.25); //Set roll speed, doesn't work for MVP_GroundDust3 though, which doesn't use it.
 			If (Random (0,255) < 112 && Dust Is "MVP_GroundDust") Dust.Vel.Z = FRandom(0.5f,1.0f);
 			If (Random (0,255) < 64) Dust.SetRenderStyle (STYLE_ADD);
