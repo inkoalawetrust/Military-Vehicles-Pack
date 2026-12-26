@@ -909,7 +909,6 @@ Class MVP_MBTTurret : MVP_BaseTurret
 		KAI_BaseTurret.MinimumPitch 10;
 		KAI_BaseTurret.TurnSoundRadius 0.5;
 		MVP_BaseTurret.SmokeDelay 0;
-		KAI_BaseVehicle.SearchTime 175;
 		//The attack speeds for the target prediction dynamically change based on the ammo type. For example APFSDS will be faster than HEAT.
 		KAI_BaseTurret.AttackSpeed 300;
 		KAI_BaseTurret.FastAttackSpeed 350;
@@ -1083,6 +1082,8 @@ Class MVP_MBTTurret : MVP_BaseTurret
 		
 		If (APSDelay == INT.MAX) APSCooldown = INT.MAX;
 		If (AltAPSDelay == INT.MAX) AltAPSCooldown = INT.MAX;
+		Let ChaseTimer = KAI_TargetForgetTimer(FindBehavior ('KAI_TargetForgetTimer'));
+		If (ChaseTimer) ChaseTimer.SearchTime = GameTicRate*6; //Tank turret keeps target for longer.
 		
 		MissileState = FindState ("Fire",True);
 		AttackStates.Push (FindState("Fire",True));
@@ -1842,8 +1843,6 @@ Class MVP_MBTTurret : MVP_BaseTurret
 					Return ResolveState ("ExitCoaxial");
 				}
 				
-				HandleChaseTimer();
-				
 				KAI_TurretRefire (128,"ExitCoaxial",True,4,fov:120);
 				If (CoaxialShots > 0)
 				{
@@ -2177,8 +2176,6 @@ Class MVP_MBTRWS : MVP_BaseTurret
 					Return ResolveState ("See");
 				}
 				
-				HandleChaseTimer();
-				
 				Frame = UpdateRWSElevation (24,18,20,22); //Y, S, U, W
 				Return State (Null);
 			}
@@ -2352,8 +2349,6 @@ Class MVP_MBTRWSMinigun : MVP_MBTRWS
 						Target = PickDifferentTarget (Prev,Prev,512);
 					Return ResolveState ("See");
 				}
-				
-				HandleChaseTimer();
 				
 				Frame = UpdateRWSElevation (12,6,8,10); //M, G, I, K
 				Return State (Null);

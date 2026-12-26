@@ -251,8 +251,6 @@ Class MVP_BMPTTurret : MVP_MBTTurret
 					Return ResolveState ("See");
 				}
 				
-				HandleChaseTimer();
-				
 				Frame = UpdateBMPTElevation (6,0,3); //G, A, D
 				
 				If (!ATGMCooldown && GetAge() % GameTicRate*2 == 0)

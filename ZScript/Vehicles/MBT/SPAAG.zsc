@@ -325,8 +325,6 @@ Class MVP_SPAAGTurret : MVP_MBTTurret
 					Return ResolveState ("See");
 				}
 				
-				HandleChaseTimer();
-				
 				Frame = UpdateSPAAGElevation (15,3,19,9,12); //P, D, G, J, M
 				Return State (Null);
 			}

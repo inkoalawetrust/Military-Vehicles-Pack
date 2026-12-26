@@ -360,7 +360,20 @@ Mixin Class MVP_SharedFunctions
 	Override Void PostBeginPlay()
 	{
 		Super.PostBeginPlay();
-		UpdateUserVariables(); //Pass the vehicles' user variables as properties to the KAI library.
+		
+		RetreatRange = User_RetreatDistance; //Set retreat range.
+		Let ChaseTimer = KAI_TargetForgetTimer(AddBehavior ('KAI_TargetForgetTimer'));
+		If (ChaseTimer) //Configure target forget timer. Turrets give up quicker than vehicles by default.
+		{
+			If (Self Is "MVP_BaseVehicle")
+			{
+				ChaseTimer.SearchTime = User_ChaseTime;
+				ChaseTimer.Flags = ChaseTimer.FTF_STAYONFORGET; //MVP vehicles go back to standing if ordered to do so.
+			}
+			Else If (Self Is "MVP_BaseTurret")
+				ChaseTimer.SearchTime = GameTicRate*4;
+		}
+		
 		If (!bFriendly) Species = 'MilitaryHostile';
 		
 		If ((!User_DefaultOrder || User_DefaultOrder ~== "" || User_DefaultOrder ~== " ") && bFriendly)
@@ -554,13 +567,6 @@ Mixin Class MVP_SharedFunctions
 	}
 		
 	//=====|Other functions|=====\\
-	//Pass the vehicles' user variables as properties.
-	Void UpdateUserVariables()
-	{
-		RetreatRange = User_RetreatDistance;
-		SearchTime = User_ChaseTime;
-	}
-	
 	Enum FindCorpseFlags
 	{
 		FNCF_RAISABLEONLY	= 1 << 0, //Only look for corpses that can be resurrected.

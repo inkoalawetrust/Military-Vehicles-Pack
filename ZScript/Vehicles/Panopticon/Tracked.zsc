@@ -242,8 +242,6 @@ Class MVP_GunDrone : MVP_BaseVehicle
 				//Speed /= 1.55;
 				Angle += 180;
 			}
-			
-			HandleChaseTimer();
 			Return;
 		}
 		
@@ -251,7 +249,6 @@ Class MVP_GunDrone : MVP_BaseVehicle
 		If (!LockedIn && Turret && Turret.Target && Turret.ElevationState == Turret.ELEVATION_TOOHIGH)
 		{
 			KAI_MoveAway (Turret.Target,DroneMove.Attempts,DroneMove.RunRad,DroneMove.MaxSteps,DroneMove.DetourFactor,DroneMove.AngleLimit,flags:KMTFlags);
-			HandleChaseTimer();
 			Return;
 		}
 		
@@ -259,7 +256,6 @@ Class MVP_GunDrone : MVP_BaseVehicle
 		If (Target && Target != Goal && !LockedIn)
 		{
 			KAI_MoveTowards (Target.Pos.PlusZ(Target.Height/2),DroneMove.DetourFactor,DroneMove.AngleLimit,flags:KMTFlags);
-			HandleChaseTimer();
 			Return;
 		}
 		
@@ -271,11 +267,6 @@ Class MVP_GunDrone : MVP_BaseVehicle
 			If (bChaseGoal && Goal && Target != Goal) //Manually go to goal when it "don't chase target" mode.
 				KAI_MoveTowards (Goal.Pos,DroneMove.DetourFactor,DroneMove.AngleLimit,flags:KMTFlags);
 		}
-		
-		//If (ShouldAttack())
-		//	Return;
-		
-		HandleChaseTimer();
 	}
 	
 	Override Bool OnWander()
@@ -573,7 +564,6 @@ Class MVP_GunDroneTurret : MVP_BaseTurret
 		If (!Target && KAI_Actor(Master)) KAI_Actor(Master).KAI_ShareTarget (Master,Master.Target);
 		
 		ShouldAttack();
-		HandleChaseTimer();
 	}
 	
 	Void MVP_GunDroneShoot (Bool Snipe = False)
@@ -651,8 +641,6 @@ Class MVP_GunDroneTurret : MVP_BaseTurret
 						KAI_Actor(Master).SayVoiceLine (VOICE_SEE,MVP_GunDrone(Master).Yapper);
 					Return SeeState;
 				}
-				
-				HandleChaseTimer();
 				
 				Frame = UpdateTurretElevation (FRAME_E,FRAME_A,FRAME_C,FRAME_C); //E, A, C, C
 				Return State (Null);
@@ -1046,8 +1034,6 @@ Class MVP_BigGunDrone : MVP_GunDrone
 			If (bChaseGoal && Goal && Target != Goal) //Manually go to goal when it "don't chase target" mode.
 				KAI_MoveTowards (Goal.Pos,DroneMove.DetourFactor,DroneMove.AngleLimit,flags:KMTFlags);
 		}
-		
-		HandleChaseTimer();
 	}
 	
 	Override Bool OnWander()
@@ -1516,8 +1502,6 @@ Class MVP_BigGunDroneTurret : MVP_GunDroneTurret
 						Return ResolveState ("See");
 					}
 				}
-				
-				HandleChaseTimer();
 				
 				Frame = UpdateTurretElevation (FRAME_I,FRAME_E,FRAME_G,FRAME_G); //I, E, G, G
 				Return State (Null);

@@ -163,8 +163,6 @@ Class MVP_APCMachineGun : MVP_BaseTurret
 					Return ResolveState ("See");
 				}
 				
-				HandleChaseTimer();
-				
 				Frame = UpdateTurretElevation (3,0,6,9); //D, A, G, J
 				Return State (Null);
 			}
@@ -381,8 +379,6 @@ Class MVP_APCAutocannon : MVP_APCMachineGun
 					A_ClearTarget();
 					Return ResolveState ("See");
 				}
-				
-				HandleChaseTimer();
 				
 				Frame = UpdateTurretElevation (2,0,4,6); //C, A, E, G
 				Return State (Null);
@@ -601,8 +597,6 @@ Class MVP_APCMGTurret : MVP_BaseTurret
 					A_ClearTarget();
 					Return ResolveState ("See");
 				}
-				
-				HandleChaseTimer();
 				
 				Frame = UpdateTurretElevation (10,8,12,14); //K, I, M, O
 				Return State (Null);

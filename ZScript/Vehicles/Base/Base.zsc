@@ -67,7 +67,7 @@ Class MVP_BaseVehicle : KAI_BaseVehicle
 	Override Void UserVariableDefaults ()
 	{
 		If (User_RetreatDistance == 0) User_RetreatDistance = 768;
-		If (User_ChaseTime == 0) User_ChaseTime = (35/2)*30; //This is 35/2, because it assumes that the default See state on the vehicles has 2 tic long states.
+		If (User_ChaseTime == 0) User_ChaseTime = GameTicRate*30;
 	}
 	
 	//Should the vehicle stay still and attack ? The base actor class simply houses the most basic conditional check for this.
@@ -225,7 +225,7 @@ Class MVP_BaseTurret : KAI_BaseTurret
 	Override Void UserVariableDefaults ()
 	{
 		User_RetreatDistance = -1; //Turrets can't move or be scared anyway.
-		User_ChaseTime = 30*4;
+		User_ChaseTime = GameTicRate*4;
 	}
 }
 

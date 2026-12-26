@@ -506,8 +506,6 @@ Class MVP_Quadcopter : MVP_BaseFlyer
 		
 		If (!CantAttack && ShouldAttack())
 			Return;
-		
-		HandleChaseTimer();
 	}
 	
 	Vector3 ScaleInAdvance (Double Range, Actor Ignore = Null)

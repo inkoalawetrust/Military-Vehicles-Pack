@@ -33,36 +33,6 @@ Class MVP_Humanoid : KAI_Humanoid
 	Mixin MVP_SharedNonVehicleFunctions;
 	//Mixin MVP_MarineFunctions;
 	Mixin MVP_GenericShit;
-	Int SearchTime;
-	Int ChaseTimer;
-	
-	Void HandleChaseTimer()
-	{
-		//Stop chasing your target after it's out of sight for long enough.
-		If (SearchTime > 0)
-		{
-			If (ChaseTimer >= SearchTime)
-			{
-				A_ClearTarget();
-				ChaseTimer = 0;
-				//Vehicles ordered to stay also go back to standing still once the timer runs out.
-				If (CurrentOrder == ORDER_STAY)
-				{
-					SetStateLabel ("Spawn");
-					Return;
-				}
-			}
-			
-			If (!IsPatrolling(Self))
-			{
-				If (!Target || Target && !CheckSight (Target,SF_SEEPASTBLOCKEVERYTHING))
-					ChaseTimer++;
-				//Target is visible again, reset the timer.
-				Else
-					ChaseTimer = 0;
-			}
-		}
-	}
 }
 
 Class MVP_Strider : MVP_Humanoid
@@ -130,7 +100,13 @@ Class MVP_Strider : MVP_Humanoid
 	{
 		Super.PostBeginPlay();
 		
-		SearchTime = User_ChaseTime;
+		Let ChaseTimer = KAI_TargetForgetTimer(AddBehavior ('KAI_TargetForgetTimer'));
+		If (ChaseTimer)
+		{
+			ChaseTimer.SearchTime = User_ChaseTime;
+			ChaseTimer.Flags = ChaseTimer.FTF_STAYONFORGET;
+		}
+		
 		//FireDelay = Random (1,2)*GameTicRate;
 		
 		StriderMove.DetourFactor = 0.6;
@@ -173,7 +149,7 @@ Class MVP_Strider : MVP_Humanoid
 		If (User_RetreatDistance == 0)
 			User_RetreatDistance = 512;
 		If (User_ChaseTime == 0)
-			User_ChaseTime = User_ChaseTime = (35/4)*30;
+			User_ChaseTime = User_ChaseTime = GameTicRate*30;
 		
 		//Copied from how the  ̶S̶m̶a̶r̶t̶ ̶M̶a̶r̶i̶n̶e̶s̶'̶ tanks' color variable is handled.
 		If (!User_Color || User_Color ~== ""){} //Don't run the code if User_Color is empty.
@@ -1186,7 +1162,6 @@ Class MVP_Strider : MVP_Humanoid
 		
 		If (ShouldAttack ())
 			Return;
-		HandleChaseTimer();
 	}
 	
 	//Strider is currently surrounded by melee-only enemies, and is also trying to traverse away. AKA, almost certainly overwhelmed by melee enemies.
@@ -2458,8 +2433,6 @@ Class MVP_Strider : MVP_Humanoid
 					}
 				}
 				
-				HandleChaseTimer();
-				
 				If (!Crouching)
 				{
 					Frame = UpdateStriderElevation (FRAME_R,FRAME_W,FRAME_O);
@@ -2567,8 +2540,6 @@ Class MVP_Strider : MVP_Humanoid
 						Return FindState ("Fire.End",True);
 					}
 				}
-				
-				HandleChaseTimer();
 				
 				If (!Crouching)
 					Frame = UpdateStriderElevation (FRAME_R,FRAME_B,FRAME_O);

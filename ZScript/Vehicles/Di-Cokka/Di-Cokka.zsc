@@ -405,7 +405,6 @@ Class MVP_DiCokkaTurret : MVP_BaseTurret
 			}
 		}
 		If (bNoCombatTraverse) A_FaceTarget (5,5,flags:FAF_MIDDLE);
-		HandleChaseTimer();
 		Return UpdateTurretElevation (10,6,8,8); //K, G, I, I
 	}
 	
